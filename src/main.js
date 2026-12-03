@@ -1,5 +1,6 @@
 import icons from './icons.gen.js';
 import { createScenes } from './scenes.js';
+import { createPresenter } from './presenter.js';
 
 const params = new URLSearchParams(location.search);
 const exportMode = params.has('export');
@@ -26,8 +27,8 @@ document.querySelectorAll('i[data-icon]').forEach((el) => { el.innerHTML = icons
 // height is fixed at 1080, width follows the screen so a wide window is filled instead of letterboxed
 function fit() {
   let W = 1920;
-  if (presenter || exportMode) {
-    scale = presenter ? Math.min((innerWidth * 0.6) / 1920, (innerHeight * 0.92) / 1080) : Math.min(innerWidth / 1920, innerHeight / 1080);
+  if (exportMode) {
+    scale = Math.min(innerWidth / 1920, innerHeight / 1080);
   } else {
     scale = innerHeight / 1080;
     W = innerWidth / scale;
@@ -130,12 +131,39 @@ function countUp(slide) {
   });
 }
 
-/* navigation */
+/* navigation, kept in sync between the deck and the presenter window */
 const channel = 'BroadcastChannel' in window ? new BroadcastChannel('skillhub-deck') : null;
+let presenterWin = null;
+let pv = null;
+
+function send(msg) {
+  const m = { deck: 'skillhub', ...msg };
+  channel?.postMessage(m);
+  // file:// pages get no BroadcastChannel between windows, so also talk through the window handles
+  try { presenterWin && !presenterWin.closed && presenterWin.postMessage(m, '*'); } catch (e) { /* closed */ }
+  try { window.opener && !window.opener.closed && window.opener.postMessage(m, '*'); } catch (e) { /* closed */ }
+}
+
+function receive(m) {
+  if (!m || m.deck !== 'skillhub') return;
+  if (typeof m.slide === 'number') go(m.slide, { silent: true });
+  else if (m.hello && !presenter && cur >= 0) send({ slide: cur });
+}
+
+function openPresenter() {
+  presenterWin = window.open(`${location.pathname}?presenter#${cur + 1}`, 'skillhub-presenter', 'width=1500,height=900');
+}
 
 function go(n, { silent = false } = {}) {
   n = Math.max(0, Math.min(slides.length - 1, n));
   if (n === cur) return;
+  if (presenter) {
+    cur = n;
+    pv.show(n);
+    history.replaceState(null, '', `#${n + 1}`);
+    if (!silent) send({ slide: n });
+    return;
+  }
   const dir = n > cur ? 1 : -1;
   const prev = slides[cur];
   if (prev) {
@@ -156,7 +184,7 @@ function go(n, { silent = false } = {}) {
   countUp(s);
   updateHud();
   if (!exportMode) history.replaceState(null, '', `#${n + 1}`);
-  if (!silent) channel?.postMessage({ slide: n });
+  if (!silent) send({ slide: n });
 }
 
 function updateHud() {
@@ -196,7 +224,7 @@ addEventListener('keydown', (e) => {
   else if (k === 'f' || k === 'F') { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); }
   else if (k === 'b' || k === 'B' || k === '.') blackout.hidden = !blackout.hidden;
   else if (k === '?' || k === 'h' || k === 'H') helpPanel.hidden = !helpPanel.hidden;
-  else if (k === 'p' || k === 'P') window.open(`${location.pathname}?presenter#${cur + 1}`, 'skillhub-presenter', 'width=1400,height=820');
+  else if (k === 'p' || k === 'P') openPresenter();
   else if (k === 'Escape') { helpPanel.hidden = true; blackout.hidden = true; }
 });
 
@@ -209,7 +237,8 @@ addEventListener('touchend', (e) => {
   touchX = null;
 });
 
-channel && (channel.onmessage = (e) => { if (typeof e.data?.slide === 'number') go(e.data.slide, { silent: true }); });
+channel && (channel.onmessage = (e) => receive(e.data));
+addEventListener('message', (e) => receive(e.data));
 addEventListener('hashchange', () => { const n = parseInt(location.hash.slice(1), 10); if (n) go(n - 1); });
 addEventListener('resize', fit);
 
@@ -219,15 +248,31 @@ function loop(now) {
   requestAnimationFrame(loop);
 }
 
+function autoHide(el) {
+  let t = null;
+  const wake = () => { el.classList.add('on'); clearTimeout(t); t = setTimeout(() => el.classList.remove('on'), 2500); };
+  addEventListener('mousemove', wake);
+  wake();
+}
+
 async function boot() {
   await document.fonts.ready;
+  if (presenter) {
+    pv = createPresenter({ slides, sections, onGo: (n) => go(n) });
+    const start = parseInt(location.hash.slice(1), 10);
+    go(Number.isFinite(start) && start > 0 ? start - 1 : 0, { silent: true });
+    send({ hello: true });
+    return;
+  }
+  const btn = document.querySelector('.pv-open');
+  btn.addEventListener('click', openPresenter);
+  autoHide(btn);
   setupLenses();
   slides.forEach(buildWires);
   try { scenes = createScenes({ exportMode }); } catch (err) { console.warn('webgl unavailable', err); }
   fit();
   const start = parseInt(location.hash.slice(1), 10);
   go(Number.isFinite(start) && start > 0 ? start - 1 : 0, { silent: true });
-  if (presenter) toggleNotes(true);
   requestAnimationFrame(loop);
   window.deck = {
     count: slides.length,
