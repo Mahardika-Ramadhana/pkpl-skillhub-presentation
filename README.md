@@ -29,7 +29,7 @@ Membuka `index.html` langsung dengan klik dua kali juga bisa, tetapi lewat serve
 | Home, End | slide pertama, terakhir |
 | N | catatan pembicara dan timer |
 | T | reset timer |
-| P | jendela presenter, tersinkron dengan layar utama |
+| P, atau tombol Presenter di kanan atas | jendela presenter berisi naskah besar, preview slide berikutnya dan sebelumnya, plus timer. Pembatas di tengah bisa ditarik, ditarik ke kanan atau tombol `S` membuat naskah satu layar penuh. Maju mundur di jendela mana pun ikut tersinkron |
 | F | layar penuh |
 | B | layar gelap |
 | H | daftar tombol |
@@ -45,7 +45,7 @@ pip install playwright pillow pypdf
 python scripts/export_pdf.py --group 05      # dist/Kelompok05-skillhub.pdf
 ```
 
-Setiap slide dirender pada keadaan akhir animasinya, termasuk adegan 3D, lalu digabung menjadi PDF 16:9. Tautan laporan di slide terakhir tetap bisa diklik di PDF. Tambahkan `--png dist/png` untuk menyimpan PNG per slide.
+Ekspor ini juga memperbarui `assets/thumbs`, preview yang tampil di jendela presenter. Setiap slide dirender pada keadaan akhir animasinya, termasuk adegan 3D, lalu digabung menjadi PDF 16:9. Tautan laporan di slide terakhir tetap bisa diklik di PDF. Tambahkan `--png dist/png` untuk menyimpan PNG per slide.
 
 ## Mengubah isi
 
