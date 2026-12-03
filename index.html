@@ -1,1928 +1,667 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SkillHub — Validation &amp; Usability Testing | PKPL UGM</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <style>
-    /* =========================================================================
-       SWISS EDITORIAL DESIGN SYSTEM — SkillHub SQA Presentation
-       Warm archival paper + SkillHub forest green + Signal vermilion
-       Viewport-locked (100dvh) + Exact 16:9 PDF Print Support
-       ========================================================================= */
-    :root {
-      --bg: #F7F5F0;
-      --surface: #FFFFFF;
-      --surface-alt: #EFECE4;
-      --ink: #121417;
-      --ink-muted: #4A515A;
-      --ink-faint: #737B84;
-      --rule: #D8D3C8;
-      --rule-strong: #121417;
-
-      --forest: #184E3B;
-      --forest-soft: #E5F0EB;
-      --signal: #C6331C;
-      --signal-soft: #FCECE9;
-      --amber: #A6600A;
-      --amber-soft: #FDF3E3;
-      --slate: #2D4A6E;
-      --slate-soft: #EAF0F7;
-
-      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-serif: 'Newsreader', Georgia, serif;
-      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
-
-      --slide-px: clamp(24px, 4.2vw, 68px);
-      --slide-py: clamp(18px, 3vh, 40px);
-      --h1-size: clamp(28px, 3.8vw, 56px);
-      --h2-size: clamp(21px, 2.35vw, 35px);
-      --h3-size: clamp(15px, 1.35vw, 20px);
-      --body-size: clamp(13.5px, 1.18vw, 17.5px);
-      --small-size: clamp(11.5px, 0.95vw, 14px);
-      --micro-size: clamp(10.5px, 0.8vw, 12.5px);
-    }
-
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html, body {
-      height: 100%;
-      background: var(--bg);
-      color: var(--ink);
-      font-family: var(--font-sans);
-      -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
-    }
-
-    html {
-      scroll-snap-type: y mandatory;
-      scroll-behavior: smooth;
-    }
-
-    /* =========================================================================
-       SLIDE CONTAINER (HARD VIEWPORT FIT)
-       ========================================================================= */
-    .slide {
-      width: 100vw;
-      height: 100vh;
-      height: 100dvh;
-      overflow: hidden;
-      scroll-snap-align: start;
-      display: flex;
-      flex-direction: column;
-      position: relative;
-      background: var(--bg);
-      padding: var(--slide-py) var(--slide-px);
-    }
-
-    /* Subtle architectural grid hairline on cover only */
-    .slide--cover {
-      background:
-        linear-gradient(to right, rgba(18, 20, 23, 0.04) 1px, transparent 1px) 0 0 / 80px 80px,
-        linear-gradient(to bottom, rgba(18, 20, 23, 0.04) 1px, transparent 1px) 0 0 / 80px 80px,
-        var(--bg);
-    }
-
-    .slide--dark {
-      background: #142620;
-      color: #F4F2EC;
-    }
-
-    .slide--dark .slide-meta,
-    .slide--dark .muted {
-      color: #A9BCB4;
-    }
-
-    .slide--dark .slide-header {
-      border-bottom-color: rgba(244, 242, 236, 0.16);
-    }
-
-    /* Running Top Header */
-    .slide-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-bottom: clamp(8px, 1.2vh, 14px);
-      border-bottom: 1px solid var(--rule);
-      margin-bottom: clamp(12px, 2vh, 24px);
-      flex-shrink: 0;
-    }
-
-    .slide-kicker {
-      font-family: var(--font-mono);
-      font-size: var(--micro-size);
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.09em;
-      color: var(--forest);
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .slide--dark .slide-kicker {
-      color: #9EE2C3;
-    }
-
-    .slide-kicker::before {
-      content: "";
-      display: inline-block;
-      width: 8px;
-      height: 8px;
-      background: currentColor;
-    }
-
-    .slide-meta {
-      font-family: var(--font-mono);
-      font-size: var(--micro-size);
-      color: var(--ink-faint);
-      font-variant-numeric: tabular-nums;
-      display: flex;
-      gap: 16px;
-      align-items: center;
-    }
-
-    /* Main Slide Body */
-    .slide-body {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      min-height: 0;
-      overflow: hidden;
-    }
-
-    .slide-title {
-      font-size: var(--h2-size);
-      font-weight: 800;
-      line-height: 1.15;
-      letter-spacing: -0.025em;
-      color: var(--ink);
-      margin-bottom: clamp(12px, 1.9vh, 22px);
-      max-width: 28ch;
-      flex-shrink: 0;
-    }
-
-    .slide-title--wide {
-      max-width: 36ch;
-    }
-
-    .slide--dark .slide-title {
-      color: #F7F5F0;
-    }
-
-    .accent-red { color: var(--signal); }
-    .accent-forest { color: var(--forest); }
-    .accent-amber { color: var(--amber); }
-
-    /* Running Footer */
-    .slide-footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-top: clamp(8px, 1.1vh, 12px);
-      border-top: 1px solid var(--rule);
-      margin-top: clamp(10px, 1.5vh, 18px);
-      font-family: var(--font-mono);
-      font-size: var(--micro-size);
-      color: var(--ink-faint);
-      flex-shrink: 0;
-    }
-
-    .slide--dark .slide-footer {
-      border-top-color: rgba(244, 242, 236, 0.16);
-      color: #8CA59B;
-    }
-
-    /* =========================================================================
-       LAYOUT PRIMITIVES
-       ========================================================================= */
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: clamp(14px, 2.2vw, 32px);
-      flex: 1;
-      min-height: 0;
-    }
-
-    .grid-2--asymmetric {
-      display: grid;
-      grid-template-columns: 1.12fr 0.88fr;
-      gap: clamp(14px, 2.2vw, 32px);
-      flex: 1;
-      min-height: 0;
-    }
-
-    .grid-2--wide-right {
-      display: grid;
-      grid-template-columns: 0.85fr 1.15fr;
-      gap: clamp(14px, 2.2vw, 32px);
-      flex: 1;
-      min-height: 0;
-    }
-
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: clamp(12px, 1.6vw, 22px);
-      flex: 1;
-      min-height: 0;
-    }
-
-    .stack {
-      display: flex;
-      flex-direction: column;
-      gap: clamp(8px, 1.3vh, 16px);
-      min-height: 0;
-    }
-
-    /* =========================================================================
-       COMPONENTS: CARDS, TAGS, TABLES, QUOTES, SCREENSHOTS
-       ========================================================================= */
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--rule);
-      padding: clamp(12px, 1.6vw, 22px);
-      display: flex;
-      flex-direction: column;
-      gap: clamp(6px, 1vh, 12px);
-      min-height: 0;
-    }
-
-    .card--tint {
-      background: var(--surface-alt);
-    }
-
-    .card--signal {
-      border-top: 3px solid var(--signal);
-    }
-
-    .card--amber {
-      border-top: 3px solid var(--amber);
-    }
-
-    .card--forest {
-      border-top: 3px solid var(--forest);
-    }
-
-    .card-label {
-      font-family: var(--font-mono);
-      font-size: var(--micro-size);
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--ink-faint);
-    }
-
-    .card-title {
-      font-size: var(--h3-size);
-      font-weight: 700;
-      line-height: 1.25;
-      color: var(--ink);
-    }
-
-    .body-text {
-      font-size: var(--body-size);
-      line-height: 1.45;
-      color: var(--ink-muted);
-    }
-
-    .small-text {
-      font-size: var(--small-size);
-      line-height: 1.42;
-      color: var(--ink-muted);
-    }
-
-    .mono {
-      font-family: var(--font-mono);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .id-chip {
-      display: inline-flex;
-      align-items: center;
-      font-family: var(--font-mono);
-      font-size: var(--micro-size);
-      font-weight: 700;
-      padding: 2px 7px;
-      letter-spacing: 0.02em;
-      border: 1px solid currentColor;
-      white-space: nowrap;
-    }
-
-    .chip-signal { color: var(--signal); background: var(--signal-soft); border-color: rgba(198, 51, 28, 0.35); }
-    .chip-amber  { color: var(--amber);  background: var(--amber-soft);  border-color: rgba(166, 96, 10, 0.35); }
-    .chip-forest { color: var(--forest); background: var(--forest-soft); border-color: rgba(24, 78, 59, 0.35); }
-    .chip-slate  { color: var(--slate);  background: var(--slate-soft);  border-color: rgba(45, 74, 110, 0.35); }
-    .chip-ink    { color: var(--ink);    background: var(--surface-alt); border-color: var(--rule); }
-
-    /* KPI Strip */
-    .kpi-strip {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      border-top: 2px solid var(--ink);
-      border-bottom: 1px solid var(--rule);
-      margin-bottom: clamp(12px, 1.8vh, 22px);
-      flex-shrink: 0;
-    }
-
-    .kpi-cell {
-      padding: clamp(10px, 1.3vh, 16px) clamp(10px, 1.2vw, 18px);
-      border-right: 1px solid var(--rule);
-    }
-
-    .kpi-cell:last-child { border-right: none; }
-
-    .kpi-num {
-      font-family: var(--font-mono);
-      font-size: clamp(24px, 3vw, 44px);
-      font-weight: 700;
-      line-height: 1.05;
-      letter-spacing: -0.03em;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .kpi-label {
-      font-size: var(--small-size);
-      color: var(--ink-muted);
-      margin-top: 4px;
-    }
-
-    /* Clean Swiss Table */
-    table.swiss-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: var(--small-size);
-      font-variant-numeric: tabular-nums;
-    }
-
-    table.swiss-table th {
-      text-align: left;
-      font-family: var(--font-mono);
-      font-size: var(--micro-size);
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--ink-muted);
-      padding: clamp(5px, 0.8vh, 9px) 8px;
-      border-top: 1.5px solid var(--ink);
-      border-bottom: 1px solid var(--ink);
-      background: var(--surface-alt);
-    }
-
-    table.swiss-table td {
-      padding: clamp(5px, 0.75vh, 9px) 8px;
-      border-bottom: 1px solid var(--rule);
-      vertical-align: top;
-      line-height: 1.35;
-    }
-
-    table.swiss-table tr.row-highlight td {
-      background: var(--signal-soft);
-    }
-
-    /* Bullet List */
-    .clean-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: clamp(6px, 1vh, 12px);
-    }
-
-    .clean-list li {
-      font-size: var(--body-size);
-      line-height: 1.4;
-      color: var(--ink-muted);
-      padding-left: 18px;
-      position: relative;
-    }
-
-    .clean-list li::before {
-      content: "—";
-      position: absolute;
-      left: 0;
-      color: var(--forest);
-      font-weight: 700;
-    }
-
-    .clean-list strong {
-      color: var(--ink);
-      font-weight: 700;
-    }
-
-    /* Verbatim Quote */
-    .quote {
-      font-family: var(--font-serif);
-      font-style: italic;
-      font-size: clamp(14px, 1.2vw, 17px);
-      line-height: 1.38;
-      color: var(--ink);
-      border-left: 2px solid var(--forest);
-      padding-left: 12px;
-    }
-
-    .quote--signal {
-      border-left-color: var(--signal);
-    }
-
-    .quote-cite {
-      display: block;
-      font-family: var(--font-mono);
-      font-style: normal;
-      font-size: var(--micro-size);
-      color: var(--ink-faint);
-      margin-top: 3px;
-    }
-
-    /* Evidence Frame */
-    .evidence-frame {
-      background: var(--surface);
-      border: 1px solid var(--rule);
-      padding: 8px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      min-height: 0;
-      overflow: hidden;
-    }
-
-    .evidence-frame img {
-      width: 100%;
-      height: 100%;
-      max-height: 100%;
-      object-fit: contain;
-      object-position: top center;
-      border: 1px solid #EAE6DC;
-      background: #FAF9F6;
-      min-height: 0;
-    }
-
-    .evidence-caption {
-      font-family: var(--font-mono);
-      font-size: var(--micro-size);
-      color: var(--ink-faint);
-      display: flex;
-      justify-content: space-between;
-      gap: 8px;
-      flex-shrink: 0;
-    }
-
-    .evidence-caption span:last-child {
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    /* Bar Chart (pure CSS + tabular numbers) */
-    .bar-row {
-      display: grid;
-      grid-template-columns: 44px 1fr 56px;
-      align-items: center;
-      gap: 10px;
-      font-size: var(--small-size);
-    }
-
-    .bar-track {
-      height: clamp(16px, 2.2vh, 24px);
-      background: var(--surface-alt);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .bar-fill {
-      height: 100%;
-      background: var(--forest);
-    }
-
-    .bar-fill--signal { background: var(--signal); }
-    .bar-fill--amber  { background: var(--amber); }
-
-    /* Priority List (Slide 11) */
-    .priority-item {
-      display: grid;
-      grid-template-columns: 44px 110px 1fr 90px;
-      align-items: baseline;
-      gap: 14px;
-      padding: clamp(8px, 1.2vh, 14px) 0;
-      border-bottom: 1px solid var(--rule);
-    }
-
-    .priority-item:first-child {
-      border-top: 1.5px solid var(--ink);
-    }
-
-    .priority-rank {
-      font-family: var(--font-mono);
-      font-size: clamp(18px, 1.9vw, 26px);
-      font-weight: 700;
-      color: var(--ink);
-    }
-
-    /* Cover Specific */
-    .cover-grid {
-      display: grid;
-      grid-template-columns: 1.35fr 0.65fr;
-      gap: clamp(24px, 4vw, 56px);
-      flex: 1;
-      align-items: end;
-      padding-bottom: clamp(10px, 2vh, 24px);
-    }
-
-    .cover-title {
-      font-size: var(--h1-size);
-      font-weight: 800;
-      line-height: 1.06;
-      letter-spacing: -0.03em;
-      color: var(--ink);
-    }
-
-    .cover-sub {
-      font-family: var(--font-serif);
-      font-size: clamp(17px, 1.65vw, 24px);
-      line-height: 1.4;
-      color: var(--ink-muted);
-      margin-top: clamp(14px, 2.2vh, 24px);
-      max-width: 44ch;
-    }
-
-    .cover-stat-box {
-      border-top: 2px solid var(--ink);
-      padding-top: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    /* =========================================================================
-       FLOATING CONTROLS & PRESENTER NOTES (SCREEN ONLY)
-       ========================================================================= */
-    .hud-progress {
-      position: fixed;
-      top: 0;
-      left: 0;
-      height: 3px;
-      background: var(--forest);
-      width: 0%;
-      z-index: 100;
-      transition: width 0.25s ease;
-    }
-
-    .hud-controls {
-      position: fixed;
-      bottom: 14px;
-      right: 18px;
-      display: flex;
-      gap: 6px;
-      z-index: 100;
-      opacity: 0.35;
-      transition: opacity 0.2s ease;
-    }
-
-    .hud-controls:hover {
-      opacity: 1;
-    }
-
-    .hud-btn {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      background: var(--surface);
-      color: var(--ink);
-      border: 1px solid var(--rule);
-      padding: 5px 9px;
-      cursor: pointer;
-    }
-
-    .hud-btn:hover {
-      border-color: var(--ink);
-      background: var(--surface-alt);
-    }
-
-    .notes-drawer {
-      position: fixed;
-      bottom: 48px;
-      right: 18px;
-      width: min(460px, 90vw);
-      max-height: 44vh;
-      overflow-y: auto;
-      background: #14181C;
-      color: #ECEAE4;
-      border: 1px solid #353D45;
-      padding: 16px 18px;
-      font-size: 13.5px;
-      line-height: 1.5;
-      z-index: 110;
-      display: none;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
-    }
-
-    .notes-drawer.is-open { display: block; }
-
-    .notes-drawer-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: #9EE2C3;
-      margin-bottom: 8px;
-      padding-bottom: 6px;
-      border-bottom: 1px solid #2C333A;
-    }
-
-    .slide-notes-data {
-      display: none;
-    }
-
-    /* Subtle Reveal Animation */
-    .reveal {
-      opacity: 0;
-      transform: translateY(10px);
-      transition: opacity 0.35s ease, transform 0.35s ease;
-    }
-
-    .slide.is-visible .reveal {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* =========================================================================
-       SHORT-HEIGHT & RESPONSIVE BREAKPOINTS
-       ========================================================================= */
-    @media screen and (max-height: 700px) {
-      :root {
-        --slide-py: 14px;
-        --h1-size: clamp(24px, 3.4vw, 44px);
-        --h2-size: clamp(19px, 2.1vw, 29px);
-        --body-size: clamp(12.5px, 1.08vw, 15.5px);
-        --small-size: clamp(11px, 0.9vw, 13px);
-      }
-    }
-
-    @media screen and (max-height: 600px) {
-      .hud-controls { display: none; }
-    }
-
-    @media screen and (max-width: 820px) {
-      .grid-2, .grid-2--asymmetric, .grid-2--wide-right, .grid-3, .cover-grid {
-        grid-template-columns: 1fr;
-      }
-      .kpi-strip {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        transition-duration: 0.01ms !important;
-      }
-      html { scroll-behavior: auto; }
-      .reveal { opacity: 1; transform: none; }
-    }
-
-    /* =========================================================================
-       EXACT 16:9 PRINT / PDF EXPORT (13.333in x 7.5in = 1280x720 at 96dpi)
-       ========================================================================= */
-    @page {
-      size: 13.333in 7.5in;
-      margin: 0;
-    }
-
-    @media print {
-      :root {
-        --slide-px: 52px;
-        --slide-py: 30px;
-        --h1-size: 48px;
-        --h2-size: 29px;
-        --h3-size: 17.5px;
-        --body-size: 15px;
-        --small-size: 13px;
-        --micro-size: 11px;
-      }
-
-      html, body {
-        width: 13.333in;
-        height: auto;
-        overflow: visible;
-        scroll-snap-type: none;
-        background: var(--bg);
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-      }
-
-      .slide {
-        width: 13.333in;
-        height: 7.5in;
-        page-break-after: always;
-        break-after: page;
-        overflow: hidden;
-      }
-
-      .slide:last-of-type {
-        page-break-after: auto;
-        break-after: auto;
-      }
-
-      .reveal {
-        opacity: 1 !important;
-        transform: none !important;
-      }
-
-      .hud-progress, .hud-controls, .notes-drawer {
-        display: none !important;
-      }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SkillHub | Validation dan Usability Testing</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%23c8f04a%22/%3E%3Cpath d=%22M9 17l5 5 9-11%22 stroke=%22%230b1412%22 stroke-width=%223.5%22 fill=%22none%22 stroke-linecap=%22round%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/deck.css">
 </head>
 <body>
-  <div class="hud-progress" id="hudProgress" aria-hidden="true"></div>
+<main class="stage" id="stage">
 
-  <div class="hud-controls" aria-label="Navigasi presentasi">
-    <button class="hud-btn" id="btnPrev" title="Slide sebelumnya (Panah Kiri)">←</button>
-    <button class="hud-btn" id="btnCounter" title="Klik untuk catatan pembicara (N)">01 / 13</button>
-    <button class="hud-btn" id="btnNext" title="Slide berikutnya (Panah Kanan / Spasi)">→</button>
-    <button class="hud-btn" id="btnNotes" title="Tampilkan catatan pembicara (N)">Notes [N]</button>
-  </div>
-
-  <aside class="notes-drawer" id="notesDrawer" aria-live="polite">
-    <div class="notes-drawer-head">
-      <span id="notesSpeaker">Pembicara</span>
-      <span id="notesTiming">0:00</span>
+<!-- 1 -->
+<section class="slide cover" data-section="1" data-speaker="Mahardika" data-time="0.20" data-title="Pembuka">
+  <div class="body">
+    <div>
+      <div class="kicker reveal" style="--i:0"><span class="dot"></span>PACS262524 Penjaminan Kualitas Perangkat Lunak <span class="sep">|</span> KOM</div>
+      <h1 class="cover-title reveal" style="--i:1">Lulus <em>92,6%</em> test case, tetapi <em class="bad">4 dari 5</em> pengguna baru gagal di task pertama</h1>
+      <p class="cover-sub reveal" style="--i:2">Presentasi final Tugas 6 Validation Testing dan Tugas 7 Usability Testing pada website SkillHub</p>
+      <div class="cover-stats reveal" style="--i:3">
+        <div class="cstat"><b data-count="27">27</b><span>test case</span></div>
+        <div class="cstat"><b data-count="5">5</b><span>responden</span></div>
+        <div class="cstat"><b data-count="2">2</b><span>bug</span></div>
+        <div class="cstat"><b data-count="8">8</b><span>usability problem</span></div>
+      </div>
+      <ul class="team reveal" style="--i:4">
+        <li><span class="av">M</span><div><b>Mahardika Ramadhana</b><small>24/538247/PA/22831</small></div></li>
+        <li><span class="av">R</span><div><b>Raditya Nathaniel Nugroho</b><small>24/543188/PA/23069</small></div></li>
+        <li><span class="av">P</span><div><b>Pison Golda Mountera</b><small>24/543770/PA/23107</small></div></li>
+      </ul>
     </div>
-    <div id="notesBody"></div>
-  </aside>
+    <div class="three" data-scene="cube27" data-aspect="0.8">
+      <span class="pin" id="pin-c20" data-obj="f0" data-r="0.75"></span>
+      <span class="pin" id="pin-c27" data-obj="f1" data-r="0.75"></span>
+      <div class="tag3d reveal" style="--i:6; left:2%; bottom:14%" data-to="pin-c20"><span class="mono">TC-20</span>BUG-01</div>
+      <div class="tag3d reveal" style="--i:7; right:2%; top:6%" data-to="pin-c27"><span class="mono">TC-27</span>BUG-02</div>
+      <div class="cover-caption reveal" style="--i:8">27 kubus untuk 27 test case<br>merah berarti Fail</div>
+    </div>
+  </div>
+  <aside class="notes">Buka dengan temuan utama. Secara fungsional SkillHub lulus 25 dari 27 test case, tingkat lulus 92,6 persen. Tetapi pada usability testing hanya satu dari lima pengguna baru yang berhasil di task pertama, yaitu menemukan sesi terdekat yang masih bisa didaftar beserta sisa kursinya. Sepuluh menit ke depan kami ceritakan apa yang diuji, apa yang ditemukan, seberapa serius, dan apa yang perlu diperbaiki lebih dahulu.</aside>
+</section>
 
-  <main id="deck">
-
-    <!-- ===================================================================
-         SLIDE 01 — COVER
-         =================================================================== -->
-    <section class="slide slide--cover" data-speaker="Mahardika" data-time="0:15">
-      <header class="slide-header">
-        <div class="slide-kicker">Penjaminan Kualitas Perangkat Lunak · Ilmu Komputer UGM</div>
-        <div class="slide-meta">
-          <span>CASE 05 · SKILLHUB</span>
-          <span>01 / 13</span>
-        </div>
-      </header>
-
-      <div class="slide-body">
-        <div class="cover-grid">
-          <div class="reveal">
-            <h1 class="cover-title">
-              Lulus Validasi <span class="accent-forest">92,6%</span>,<br />
-              Gagal di Tangan Pengguna Baru <span style="white-space:nowrap;">(<span class="accent-red">T1 20%</span>)</span>
-            </h1>
-            <p class="cover-sub">
-              Laporan terpadu Validation Testing (Tugas 6) dan Usability Testing (Tugas 7) pada aplikasi pendaftaran workshop kampus <strong>SkillHub Reference v1.0</strong>.
-            </p>
-          </div>
-
-          <div class="cover-stat-box reveal">
-            <div>
-              <div class="card-label">Tim Penguji</div>
-              <div class="small-text" style="margin-top:6px; color:var(--ink);">
-                <strong>Mahardika Ramadhana</strong> · 22831<br />
-                <strong>Raditya Nathaniel Nugroho</strong> · 23069<br />
-                <strong>Pison Golda Mountera</strong> · 23107
-              </div>
-            </div>
-            <div style="border-top:1px solid var(--rule); padding-top:12px;">
-              <div class="card-label">Objek Studi</div>
-              <div class="mono small-text" style="margin-top:4px; color:var(--forest);">
-                202.10.34.130/sqa/skillhub
-              </div>
-              <div class="small-text" style="margin-top:2px;">
-                27 Test Case · 5 Responden · 2 Bug · 8 Usability Problem
-              </div>
-            </div>
-          </div>
-        </div>
+<!-- 2 -->
+<section class="slide s-ctx" data-section="1" data-speaker="Mahardika" data-time="0.40" data-title="Konteks">
+  <header class="head">
+    <div class="kicker reveal" style="--i:0"><span class="chip sec1">01 Konteks</span></div>
+    <h2 class="title reveal" style="--i:1">SkillHub adalah website pendaftaran workshop kampus dengan kursi terbatas</h2>
+  </header>
+  <div class="body">
+    <div class="col">
+      <div class="card reveal" style="--i:2">
+        <div class="card-h"><i data-icon="globe"></i>Website yang diuji</div>
+        <ul class="list tight">
+          <li><b>SkillHub</b>, Case 05, Reference v1.0</li>
+          <li class="mono small">202.10.34.130/sqa/skillhub</li>
+          <li>peran yang diuji adalah <b>Student</b></li>
+        </ul>
       </div>
-
-      <footer class="slide-footer">
-        <span>Validation + Usability Synthesis</span>
-        <span>Tekan [N] untuk catatan latihan · [→] lanjut</span>
-      </footer>
-
-      <div class="slide-notes-data">
-        Buka langsung dengan tesis utama: SkillHub secara aturan bisnis lulus 92,6% (25 dari 27 test case), tapi begitu dicoba 5 mahasiswa baru, 4 dari 5 gagal di tugas pertama mencari sesi terdekat. Hari ini kami ceritakan satu alur utuh: apa yang diuji, apa yang rusak, seberapa serius dampaknya, dan mana yang harus diperbaiki duluan.
+      <ol class="flow reveal" style="--i:3">
+        <li><span class="fi"><i data-icon="search"></i></span><div><b>Cari workshop</b><small>jadwal, kursi, prasyarat</small></div></li>
+        <li><span class="fi"><i data-icon="ticket"></i></span><div><b>Daftar kursi</b><small>sesi, learning goal, konfirmasi</small></div></li>
+        <li><span class="fi"><i data-icon="settings-2"></i></span><div><b>Kelola registrasi</b><small>ubah goal, pindah sesi, batal</small></div></li>
+      </ol>
+    </div>
+    <div class="center">
+      <figure class="shot focus reveal" style="--i:4; width:560px">
+        <img src="assets/img/ctx-workshops.png" alt="Halaman Explore workshops SkillHub">
+        <div class="lens" id="l-ctx-search" data-r="0.03 0.44 0.5 0.075" data-z="1.55" data-dx="0.12" style="--i:0"></div>
+        <div class="lens" id="l-ctx-label" data-r="0.03 0.855 0.5 0.06" data-z="1.55" data-dx="0.12" style="--i:1"></div>
+        <figcaption>Explore workshops</figcaption>
+      </figure>
+    </div>
+    <div class="stack-c">
+      <div class="callout reveal" style="--i:6" data-to="l-ctx-search">
+        <b>Cari dan filter</b>
+        <span>kata kunci, topik, tanggal, format, urutan</span>
       </div>
-    </section>
-
-    <!-- ===================================================================
-         SLIDE 02 — KONTEKS & PERAN TIM
-         =================================================================== -->
-    <section class="slide" data-speaker="Mahardika" data-time="0:45">
-      <header class="slide-header">
-        <div class="slide-kicker">01 · Konteks &amp; Ruang Lingkup</div>
-        <div class="slide-meta">
-          <span>MAHARDIKA · 1 MNT</span>
-          <span>02 / 13</span>
-        </div>
-      </header>
-
-      <div class="slide-body">
-        <h2 class="slide-title slide-title--wide reveal">
-          SkillHub diuji pada seluruh alur Student — dari mencari workshop hingga membatalkan kursi
-        </h2>
-
-        <div class="grid-2--asymmetric reveal">
-          <div class="stack">
-            <div class="card card--forest">
-              <div class="card-label">Objek &amp; Alur Kerja Utama (Peran Student)</div>
-              <ul class="clean-list">
-                <li><strong>Cari &amp; Evaluasi Workshop:</strong> pencarian kata kunci, filter topik/tanggal/format, cek prasyarat <em>Foundation</em>, jadwal sesi, dan sisa kursi.</li>
-                <li><strong>Registrasi Kursi:</strong> pilih sesi aktif dalam jendela 30 hari (&gt;24 jam sebelum mulai), isi <em>learning goal</em> (10–500 karakter), centang konfirmasi.</li>
-                <li><strong>Kelola Registrasi:</strong> ubah <em>learning goal</em>, pindah sesi di workshop sama, atau batalkan registrasi agar kursi kembali.</li>
-              </ul>
-            </div>
-
-            <div class="card card--tint">
-              <div class="card-label">Pembagian Peran Tim (Tugas 6 &amp; Tugas 7)</div>
-              <table class="swiss-table">
-                <thead>
-                  <tr>
-                    <th>Anggota</th>
-                    <th>Tugas 6 (Black-Box)</th>
-                    <th>Tugas 7 (Usability)</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td><strong>Mahardika</strong></td>
-                    <td>Cari, filter, sort, detail, RBAC (<span class="mono">TC-01–07, 14, 26</span>)</td>
-                    <td>Fasilitator P1–P2, Note-taker P5</td>
-                  </tr>
-                  <tr>
-                    <td><strong>Raditya</strong></td>
-                    <td>Registrasi, validasi, Back/batal (<span class="mono">TC-08–13, 15–17, 27</span>)</td>
-                    <td>Fasilitator P3–P4, Note-taker P1–P2</td>
-                  </tr>
-                  <tr>
-                    <td><strong>Pison</strong></td>
-                    <td>Kelola registrasi &amp; transisi status (<span class="mono">TC-18–25</span>)</td>
-                    <td>Fasilitator P5, Note-taker P3–P4</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-
-          <div class="evidence-frame">
-            <img src="assets/screenshots/skillhub-schedule-up01.png" alt="Halaman detail workshop QA Test Open Workshop 7K2 di SkillHub" />
-            <div class="evidence-caption">
-              <span>SkillHub Reference v1.0 · Detail QA-7K2-O</span>
-              <span>Bukti PG-23</span>
-            </div>
-          </div>
-        </div>
+      <div class="callout reveal" style="--i:7" data-to="l-ctx-label">
+        <b>Label prasyarat dan sesi terdekat</b>
+        <span>Open to everyone atau Foundation required</span>
       </div>
+    </div>
+    <div class="team-strip">
+      <div class="mcard reveal" style="--i:9"><span class="av">M</span><div><b>Mahardika</b><ul><li>T6 pencarian, filter, detail, akses peran</li><li>T7 fasilitator P1 dan P2</li></ul></div></div>
+      <div class="mcard reveal" style="--i:10"><span class="av">R</span><div><b>Raditya</b><ul><li>T6 registrasi, validasi, tombol Back</li><li>T7 fasilitator P3 dan P4</li></ul></div></div>
+      <div class="mcard reveal" style="--i:11"><span class="av">P</span><div><b>Pison</b><ul><li>T6 pengelolaan registrasi, transisi status</li><li>T7 fasilitator P5</li></ul></div></div>
+    </div>
+  </div>
+  <aside class="notes">SkillHub adalah aplikasi pendaftaran workshop kampus dengan kursi terbatas, learning goal, konfirmasi kehadiran, dan prasyarat. Kedua tugas menilai peran Student pada tiga alur, mencari workshop, mendaftar kursi, lalu mengelola registrasi. Dua area yang diperbesar di screenshot adalah pencarian dan filter, serta label prasyarat dan sesi terdekat, yang nanti menjadi pusat temuan. Di bawah adalah pembagian peran kami di Tugas 6 dan Tugas 7.</aside>
+</section>
 
-      <footer class="slide-footer">
-        <span>http://202.10.34.130/sqa/skillhub · Case 05</span>
-        <span>Slide 02 / 13</span>
-      </footer>
-
-      <div class="slide-notes-data">
-        Jelaskan singkat: SkillHub adalah aplikasi pendaftaran workshop kampus. Kami fokus penuh ke peran Student karena itulah pengguna utama yang mencari workshop, mendaftar kursi terbatas, mengubah tujuan belajar, hingga membatalkan pendaftaran. Di kanan adalah tampilan asli halaman detail workshop yang nanti jadi sumber temuan terbesar kami.
+<!-- 3 -->
+<section class="slide s-design" data-section="2" data-speaker="Mahardika" data-time="1.00" data-title="Desain validation testing">
+  <header class="head">
+    <div class="kicker reveal" style="--i:0"><span class="chip sec2">02 Validation testing</span></div>
+    <h2 class="title reveal" style="--i:1">27 test case black-box diturunkan dari 10 kebutuhan dan 9 aturan bisnis dengan empat teknik</h2>
+  </header>
+  <div class="body">
+    <div class="tech-grid">
+      <article class="card tech reveal" style="--i:2">
+        <svg class="mini ep" viewBox="0 0 220 120" aria-hidden="true">
+          <rect x="10" y="44" width="96" height="40" rx="10" class="ok-fill"/><rect x="114" y="44" width="96" height="40" rx="10" class="bad-fill"/>
+          <text x="58" y="70" class="mt">valid</text><text x="162" y="70" class="mt">invalid</text>
+          <circle r="8" cy="22" class="probe"><animate attributeName="cx" values="30;80;140;190;30" dur="4s" repeatCount="indefinite"/></circle>
+        </svg>
+        <h3>Equivalence partitioning</h3>
+        <ul class="list tight"><li>kata kunci cocok dan tidak cocok</li><li>akun dengan dan tanpa foundation</li><li>sesi aktif dan tidak aktif</li></ul>
+        <div class="ids">TC-01 sampai 06, 12 sampai 14, 17, 18, 21, 22</div>
+      </article>
+      <article class="card tech reveal" style="--i:3">
+        <svg class="mini bva" viewBox="0 0 220 120" aria-hidden="true">
+          <line x1="10" y1="70" x2="210" y2="70" class="axis"/>
+          <g class="tick bad"><line x1="30" y1="56" x2="30" y2="84"/><text x="30" y="110">9</text></g>
+          <g class="tick ok"><line x1="70" y1="56" x2="70" y2="84"/><text x="70" y="110">10</text></g>
+          <g class="tick ok"><line x1="150" y1="56" x2="150" y2="84"/><text x="150" y="110">500</text></g>
+          <g class="tick bad"><line x1="190" y1="56" x2="190" y2="84"/><text x="190" y="110">501</text></g>
+          <rect x="70" y="62" width="80" height="16" rx="8" class="range"/>
+          <circle r="8" cy="34" class="probe"><animate attributeName="cx" values="30;70;150;190;30" dur="4s" repeatCount="indefinite"/></circle>
+        </svg>
+        <h3>Boundary value analysis</h3>
+        <ul class="list tight"><li>learning goal 9, 10, 500, 501 karakter setelah trim</li><li>tenggat 24 jam, jendela H+30 dan H+31</li></ul>
+        <div class="ids">TC-08 sampai 10, 15, 19, 20</div>
+      </article>
+      <article class="card tech reveal" style="--i:4">
+        <svg class="mini dt" viewBox="0 0 220 120" aria-hidden="true">
+          <g class="cells">
+            <rect x="14" y="4" width="40" height="30" rx="6"/><rect x="62" y="4" width="40" height="30" rx="6"/><rect x="110" y="4" width="40" height="30" rx="6"/><rect x="158" y="4" width="40" height="30" rx="6"/>
+            <rect x="14" y="44" width="40" height="30" rx="6"/><rect x="62" y="44" width="40" height="30" rx="6"/><rect x="110" y="44" width="40" height="30" rx="6"/><rect x="158" y="44" width="40" height="30" rx="6"/>
+            <rect x="14" y="84" width="40" height="30" rx="6"/><rect x="62" y="84" width="40" height="30" rx="6"/><rect x="110" y="84" width="40" height="30" rx="6"/><rect x="158" y="84" width="40" height="30" rx="6"/>
+          </g>
+        </svg>
+        <h3>Decision table</h3>
+        <ul class="list tight"><li>kombinasi syarat registrasi</li><li>prasyarat, sesi aktif, tenggat, kursi, goal, konfirmasi</li></ul>
+        <div class="ids">TC-08, TC-11</div>
+      </article>
+      <article class="card tech reveal" style="--i:5">
+        <svg class="mini st" viewBox="0 0 220 120" aria-hidden="true">
+          <circle cx="34" cy="62" r="22" class="node ok"/><circle cx="110" cy="62" r="22" class="node bad"/><circle cx="186" cy="62" r="22" class="node ok"/>
+          <path d="M58 62 H86" class="flowline"/><path d="M134 62 H162" class="flowline"/>
+          <path d="M110 38 C110 4, 186 4, 186 38" class="flowline back"/>
+          <text x="34" y="112" class="mt">Sub</text><text x="110" y="112" class="mt">Can</text><text x="186" y="112" class="mt">Baru</text>
+        </svg>
+        <h3>State transition</h3>
+        <ul class="list tight"><li>Submitted ke Cancelled, daftar ulang</li><li>perubahan ditolak pada Completed dan Cancelled</li></ul>
+        <div class="ids">TC-16, 23 sampai 25, 27 eksplorasi</div>
+      </article>
+    </div>
+    <div class="col">
+      <div class="kpis reveal" style="--i:6">
+        <div class="kpi"><b data-count="10">10</b><span>kebutuhan REQ-STD</span></div>
+        <div class="kpi"><b data-count="9">9</b><span>aturan bisnis BR</span></div>
+        <div class="kpi"><b data-count="27">27</b><span>26 rencana, 1 eksplorasi</span></div>
       </div>
-    </section>
-
-    <!-- ===================================================================
-         SLIDE 03 — DESAIN VALIDATION TESTING & CAKUPAN
-         =================================================================== -->
-    <section class="slide" data-speaker="Mahardika" data-time="1:00">
-      <header class="slide-header">
-        <div class="slide-kicker">02 · Validation Testing (Desain)</div>
-        <div class="slide-meta">
-          <span>MAHARDIKA · 2 MNT (BAG. 1/2)</span>
-          <span>03 / 13</span>
-        </div>
-      </header>
-
-      <div class="slide-body">
-        <h2 class="slide-title slide-title--wide reveal">
-          27 test case black-box dirancang dengan 4 teknik standar untuk 10 kebutuhan Student
-        </h2>
-
-        <div class="grid-2 reveal">
-          <div class="card">
-            <div class="card-label">Teknik Perancangan Kasus Uji (12–13 Nov 2026)</div>
-            <table class="swiss-table">
-              <thead>
-                <tr>
-                  <th>Teknik</th>
-                  <th>Penerapan pada SkillHub</th>
-                  <th>Contoh TC</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong>Equivalence Partitioning</strong></td>
-                  <td>Kata kunci valid/kosong, akun dengan &amp; tanpa foundation, sesi aktif vs inactive, sesi penuh, duplikasi.</td>
-                  <td class="mono">TC-01–06, 12–14, 17</td>
-                </tr>
-                <tr>
-                  <td><strong>Boundary Value Analysis</strong></td>
-                  <td><em>Learning goal</em> 9, 10, 500, 501 karakter (+ trim spasi); batas &lt;24 jam; jendela H+30 &amp; H+31.</td>
-                  <td class="mono">TC-08–10, 15, 19–22</td>
-                </tr>
-                <tr>
-                  <td><strong>Decision Table</strong></td>
-                  <td>Kombinasi syarat pendaftaran: prasyarat, sesi aktif, tenggat, kursi, goal, dan centang konfirmasi.</td>
-                  <td class="mono">TC-08, TC-11</td>
-                </tr>
-                <tr>
-                  <td><strong>State Transition &amp; Eksplorasi</strong></td>
-                  <td><span class="mono">Submitted → Cancelled → Daftar ulang</span>, terminal <span class="mono">Completed/Cancelled</span>, akses URL akun lain (<span class="mono">403</span>), serta re-submit via tombol Back.</td>
-                  <td class="mono">TC-16, 23–27</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
-          <div class="stack">
-            <div class="card card--amber">
-              <div class="card-label">Bagian yang Tidak Diuji &amp; Alasannya</div>
-              <ul class="clean-list">
-                <li><strong>Peran Staff:</strong> aksinya mengubah data katalog/sesi bersama yang dipakai kelompok lain di server kelas. Transisi <span class="mono">Confirmed/Completed</span> hanya diamati dari data seed.</li>
-                <li><strong>Tepat 24 jam sebelum sesi:</strong> sulit ditangkap presisi di jam server berjalan; diuji pada kondisi &lt;24 jam (<span class="mono">TC-15</span>).</li>
-                <li><strong>Jendela 30 hari pada registrasi baru:</strong> hanya diuji pada pindah sesi (<span class="mono">TC-21, TC-22</span>) karena <span class="mono">TC-16</span> dialihkan ke skenario pembatalan.</li>
-                <li><strong>Validasi server &gt;500 karakter:</strong> tidak bisa diuji via UI karena atribut form browser memotong input di 500 karakter.</li>
-                <li><strong>White-box, uji beban, &amp; filter Online/Hybrid:</strong> di luar lingkup black-box fungsional.</li>
-              </ul>
-            </div>
-
-            <div class="card card--tint" style="padding:12px 16px;">
-              <div class="small-text">
-                <strong>Lingkungan uji lintas browser:</strong> Chrome 157 (Win 11), Firefox 160 (Win 10), Brave 157 (Ubuntu 24.04) · Acuan waktu WIB (UTC+7).
-              </div>
-            </div>
-          </div>
-        </div>
+      <div class="card grow reveal" style="--i:7">
+        <div class="card-h"><i data-icon="eye-off"></i>Tidak diuji dan alasannya</div>
+        <ul class="list nested">
+          <li><b>Peran Staff</b><ul><li>aksinya memengaruhi kelompok lain</li></ul></li>
+          <li><b>Tepat 24 jam sebelum mulai</b><ul><li>tidak tertangkap persis, diuji kurang dari 24 jam</li></ul></li>
+          <li><b>Jendela 30 hari pada registrasi baru</b><ul><li>TC-16 dialihkan ke skenario pembatalan</li></ul></li>
+          <li><b>Validasi server di atas 500 karakter</b><ul><li>form sudah memotong input</li></ul></li>
+        </ul>
       </div>
+    </div>
+  </div>
+  <aside class="notes">Dari panduan mahasiswa SkillHub kami turunkan 10 kebutuhan Student dan 9 aturan bisnis, lalu 26 test case terencana ditambah satu kasus eksplorasi, TC-27, yang muncul dari TC-16. Empat teknik dipakai, partisi ekivalensi, analisis nilai batas, tabel keputusan, dan transisi status. Di kanan ada bagian yang tidak diuji beserta alasannya, misalnya peran Staff karena aksinya memengaruhi kelompok lain di server yang sama.</aside>
+</section>
 
-      <footer class="slide-footer">
-        <span>Mencakup REQ-STD-01 s.d. REQ-STD-10 dan BR-01 s.d. BR-09</span>
-        <span>Slide 03 / 13</span>
-      </footer>
-
-      <div class="slide-notes-data">
-        Kami merancang 26 test case terencana plus 1 eksplorasi (TC-27) yang muncul saat kami melihat halaman cache lewat tombol Back. Empat teknik black-box dipakai semua. Penting juga kami jelaskan secara transparan apa yang tidak diuji—terutama peran Staff agar tidak merusak data kelompok lain di server bersama.
+<!-- 4 -->
+<section class="slide s-res" data-section="2" data-speaker="Mahardika" data-time="1.00" data-title="Hasil validation testing">
+  <header class="head">
+    <div class="kicker reveal" style="--i:0"><span class="chip sec2">02 Validation testing</span></div>
+    <h2 class="title reveal" style="--i:1">25 dari 27 test case lulus, kedua cacat menyangkut umpan balik kepada pengguna, bukan kerusakan data</h2>
+  </header>
+  <div class="body">
+    <div class="three" data-scene="grid27" data-aspect="1.8">
+      <span class="pin" id="pin-g20" data-obj="f0" data-r="0.7"></span>
+      <span class="pin" id="pin-g27" data-obj="f1" data-r="0.7"></span>
+    </div>
+    <div class="duo-call">
+      <div class="callout bad reveal" style="--i:7" data-to="pin-g20"><b><span class="mono">TC-20</span>Fail, BUG-01</b><span>goal 501 karakter dipotong tanpa pesan</span></div>
+      <div class="callout bad reveal" style="--i:8" data-to="pin-g27"><b><span class="mono">TC-27</span>Fail, BUG-02</b><span>pesan sukses tanpa registrasi baru</span></div>
+    </div>
+    <div class="col side">
+      <div class="bigstats reveal" style="--i:2">
+        <div class="bs ok"><b data-count="25">25</b><span>Pass</span></div>
+        <div class="bs bad"><b data-count="2">2</b><span>Fail</span></div>
+        <div class="bs"><b data-count="0">0</b><span>Blocked</span></div>
+        <div class="bs lime"><b>92,6%</b><span>lulus</span></div>
       </div>
-    </section>
-
-    <!-- ===================================================================
-         SLIDE 04 — HASIL VALIDATION TESTING & RTM
-         =================================================================== -->
-    <section class="slide" data-speaker="Mahardika" data-time="1:00">
-      <header class="slide-header">
-        <div class="slide-kicker">02 · Validation Testing (Ringkasan Hasil)</div>
-        <div class="slide-meta">
-          <span>MAHARDIKA · 2 MNT (BAG. 2/2)</span>
-          <span>04 / 13</span>
+      <div class="card reveal" style="--i:3">
+        <div class="card-h"><i data-icon="git-compare-arrows"></i>Traceability REQ-STD</div>
+        <div class="req-row">
+          <span class="req ok">01</span><span class="req ok">02</span><span class="req ok">03</span><span class="req ok">04</span><span class="req bad">05</span>
+          <span class="req ok">06</span><span class="req bad">07</span><span class="req ok">08</span><span class="req ok">09</span><span class="req ok">10</span>
         </div>
-      </header>
-
-      <div class="slide-body">
-        <h2 class="slide-title slide-title--wide reveal">
-          25 dari 27 test case lulus (92,6%), nol blocked — dua fail ada di tepi alur
-        </h2>
-
-        <div class="kpi-strip reveal">
-          <div class="kpi-cell">
-            <div class="kpi-num">27</div>
-            <div class="kpi-label">Total test case dijalankan</div>
-          </div>
-          <div class="kpi-cell">
-            <div class="kpi-num accent-forest">25</div>
-            <div class="kpi-label">Pass (<span class="mono">92,6%</span>)</div>
-          </div>
-          <div class="kpi-cell">
-            <div class="kpi-num accent-red">2</div>
-            <div class="kpi-label">Fail (<span class="mono">TC-20, TC-27</span>)</div>
-          </div>
-          <div class="kpi-cell">
-            <div class="kpi-num" style="color:var(--ink-faint);">0</div>
-            <div class="kpi-label">Blocked / Not Run</div>
-          </div>
-        </div>
-
-        <div class="grid-2--asymmetric reveal">
-          <div class="card" style="padding:12px 16px;">
-            <div class="card-label">Requirements Traceability Matrix (Ringkas)</div>
-            <table class="swiss-table">
-              <thead>
-                <tr>
-                  <th>Kebutuhan</th>
-                  <th>Test Case</th>
-                  <th>Status</th>
-                  <th>Temuan</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><span class="mono">REQ-STD-01–04</span> Cari, filter, sort, detail</td>
-                  <td class="mono">TC-01–07</td>
-                  <td><span class="id-chip chip-forest">PASS</span></td>
-                  <td class="small-text">Catatan <span class="mono">U-6</span></td>
-                </tr>
-                <tr class="row-highlight">
-                  <td><span class="mono">REQ-STD-05</span> Registrasi &amp; validasi</td>
-                  <td class="mono">TC-08–15, 17, 27</td>
-                  <td><span class="id-chip chip-signal">FAIL</span></td>
-                  <td><span class="id-chip chip-signal">BUG-02</span> (TC-27)</td>
-                </tr>
-                <tr>
-                  <td><span class="mono">REQ-STD-06</span> Daftar &amp; riwayat</td>
-                  <td class="mono">TC-18</td>
-                  <td><span class="id-chip chip-forest">PASS</span></td>
-                  <td class="small-text">Catatan <span class="mono">U-1</span></td>
-                </tr>
-                <tr class="row-highlight">
-                  <td><span class="mono">REQ-STD-07</span> Ubah learning goal</td>
-                  <td class="mono">TC-19, 20, 25</td>
-                  <td><span class="id-chip chip-signal">FAIL</span></td>
-                  <td><span class="id-chip chip-amber">BUG-01</span> (TC-20)</td>
-                </tr>
-                <tr>
-                  <td><span class="mono">REQ-STD-08–10</span> Pindah, batal, RBAC</td>
-                  <td class="mono">TC-16, 21–26</td>
-                  <td><span class="id-chip chip-forest">PASS</span></td>
-                  <td class="small-text"><span class="mono">403</span> blokir akun lain</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
-          <div class="card card--tint">
-            <div class="card-label">Apa yang Berjalan Baik &amp; Sinyal Awal</div>
-            <ul class="clean-list">
-              <li><strong>Aturan bisnis inti aman:</strong> kuota kursi, larangan duplikasi sesi, batas 24 jam, jendela 30 hari, prasyarat foundation, status terminal, dan isolasi RBAC (<span class="mono">403 Unauthorized</span>) semuanya lolos.</li>
-              <li><strong>Kedua defect menyangkut umpan balik:</strong> bukan korupsi basis data, melainkan informasi keliru ke pengguna (<span class="mono">BUG-02</span>, <span class="mono">BUG-01</span>).</li>
-              <li><strong>6 pengamatan usabilitas (<span class="mono">U-1–U-6</span>)</strong> dicatat terpisah — termasuk <span class="mono">U-6</span> (sesi lewat berlabel Active) dan <span class="mono">U-2</span> (format kursi tidak seragam) yang nanti meledak di Tugas 7.</li>
-            </ul>
-          </div>
-        </div>
+        <p class="muted small">05 registrasi dan 07 ubah goal, masing-masing satu Fail</p>
       </div>
-
-      <footer class="slide-footer">
-        <span>Tingkat lulus = 25 / 27 = 92,6% · Kedua fail telah diuji ulang (replikasi terverifikasi)</span>
-        <span>Slide 04 / 13</span>
-      </footer>
-
-      <div class="slide-notes-data">
-        Hasilnya 25 Pass, 2 Fail, 0 Blocked. Artinya fondasi aturan bisnis SkillHub sebenarnya solid—kursi tidak pernah minus, akun student4 tidak bisa buka registrasi student1 (dijawab 403). Tapi ada dua defect fungsional dan enam catatan usabilitas awal. Sekarang Raditya akan membedah defect utamanya.
+      <div class="card grow reveal" style="--i:4">
+        <div class="card-h"><i data-icon="shield-check"></i>Aturan inti berjalan sesuai panduan</div>
+        <ul class="list tight two">
+          <li>kursi</li><li>duplikasi</li>
+          <li>tenggat 24 jam</li><li>jendela 30 hari</li>
+          <li>prasyarat</li><li>status terminal</li>
+          <li>pembatasan akses</li>
+        </ul>
       </div>
-    </section>
+    </div>
+  </div>
+  <aside class="notes">Hasilnya 25 Pass, 2 Fail, tanpa Blocked maupun Not Run, tingkat lulus 92,6 persen. Aturan inti berjalan sesuai panduan, termasuk pembatasan akses, URL registrasi akun lain dijawab 403. Dua kegagalan muncul di tepi alur dan menyangkut umpan balik kepada pengguna, bukan kerusakan data. Detailnya dibawakan Raditya.</aside>
+</section>
 
-    <!-- ===================================================================
-         SLIDE 05 — DEFECT UTAMA #1 (BUG-02)
-         =================================================================== -->
-    <section class="slide" data-speaker="Raditya" data-time="1:00">
-      <header class="slide-header">
-        <div class="slide-kicker">03 · Defect Utama (1/2)</div>
-        <div class="slide-meta">
-          <span>RADITYA · 2 MNT (BAG. 1/2)</span>
-          <span>05 / 13</span>
-        </div>
-      </header>
-
-      <div class="slide-body">
-        <h2 class="slide-title slide-title--wide reveal">
-          <span class="accent-red">BUG-02 (Severity Tinggi):</span> Re-submit lewat tombol Back menampilkan pesan sukses palsu
-        </h2>
-
-        <div class="grid-2--asymmetric reveal">
-          <div class="stack">
-            <div class="card card--signal">
-              <div style="display:flex; justify-content:space-between; align-items:center;">
-                <span class="card-label">TC-27 · REQ-STD-05 / BR-02 · Direplikasi 2×</span>
-                <span class="id-chip chip-signal">SEVERITY TINGGI</span>
-              </div>
-              <ol class="clean-list" style="margin-top:4px;">
-                <li><strong>Langkah reproduksi:</strong> (1) Daftar sesi aktif, lalu batalkan via <em>Cancel registration</em>; (2) Tekan tombol <strong>Back</strong> browser sampai form registrasi tampil lagi; (3) Isi <em>learning goal</em> valid, centang konfirmasi, lalu kirim.</li>
-                <li><strong>Expected:</strong> Tercipta registrasi baru berstatus <span class="mono">Submitted</span> (sesuai <span class="mono">BR-02</span>), atau ditolak dengan pesan jelas.</li>
-                <li><strong>Actual:</strong> Muncul banner hijau <em>"Registration submitted. Your seat is reserved."</em>, padahal registrasi <span class="mono">SH-RPZPGT5IRSLU</span> tetap <strong>Cancelled (terminal)</strong> dan tidak ada registrasi baru meski sudah di-refresh.</li>
-              </ol>
-            </div>
-
-            <div class="card card--tint">
-              <div class="card-label">Mengapa Penting bagi Pengguna?</div>
-              <p class="body-text">
-                <strong>False confirmation pada fungsi inti.</strong> Mahasiswa yang sempat membatalkan lalu berubah pikiran dan menekan Back akan yakin sudah memegang kursi, padahal namanya tidak terdaftar di kelas.
-              </p>
-            </div>
-          </div>
-
-          <div class="evidence-frame">
-            <img src="assets/screenshots/bug02-false-success.png" alt="Bukti RN-26: Banner hijau Registration submitted di atas status Cancelled terminal" />
-            <div class="evidence-caption">
-              <span>Banner hijau "seat is reserved" vs pill merah "Cancelled"</span>
-              <span>Bukti RN-26</span>
-            </div>
-          </div>
-        </div>
+<!-- 5 -->
+<section class="slide s-bug2" data-section="3" data-speaker="Raditya" data-time="1.00" data-title="BUG-02">
+  <header class="head">
+    <div class="kicker reveal" style="--i:0"><span class="chip sec3">03 Defect utama</span><span class="chip sev-hi">Severity Tinggi</span><span class="chip ghost">Priority Tinggi</span></div>
+    <h2 class="title reveal" style="--i:1">BUG-02 &nbsp;Kirim ulang form lewat tombol Back menampilkan pesan sukses tanpa membuat registrasi</h2>
+  </header>
+  <div class="body">
+    <div class="col">
+      <div class="meta-line reveal" style="--i:2"><span class="mono">TC-27</span>REQ-STD-05, BR-02, Firefox 160</div>
+      <ol class="steps reveal" style="--i:3">
+        <li><b>Daftar lalu batalkan</b><span>View registration, Cancel registration</span></li>
+        <li><b>Tekan Back browser</b><span>sampai form registrasi tampil lagi</span></li>
+        <li><b>Kirim form</b><span>goal valid, konfirmasi dicentang</span></li>
+      </ol>
+      <div class="callout bad reveal" style="--i:8; margin-top:auto" data-to="l-b2-cancel">
+        <b>Status tetap Cancelled</b>
+        <span>registrasi SH-RPZPGT5IRSLU, terminal</span>
       </div>
-
-      <footer class="slide-footer">
-        <span>Terverifikasi ulang pada SH-QZZDFQWTHKKH (13 Nov 2026 20.52–20.56 WIB, RN-27–30)</span>
-        <span>Slide 05 / 13</span>
-      </footer>
-
-      <div class="slide-notes-data">
-        Ini defect paling berbahaya di Tugas 6: BUG-02. Lihat screenshot RN-26 di kanan—di atas ada kotak hijau "Registration submitted. Your seat is reserved", tepat di bawahnya pill merah "Cancelled" dan tulisan "This registration is terminal". Ini bukan kebetulan; kami replikasi dari awal dengan registrasi baru dan hasilnya identik. Dampaknya langsung: mahasiswa mengira punya kursi padahal tidak.
+    </div>
+    <div class="center">
+      <figure class="shot focus reveal" style="--i:4; width:min(100%, 820px)">
+        <img src="assets/img/bug02-rn26.png" alt="Bukti RN-26, pesan sukses tetapi status Cancelled">
+        <div class="lens" id="l-b2-banner" data-r="0.03 0.04 0.6 0.08" data-z="1.3" data-dx="0.07" style="--i:0"></div>
+        <div class="lens" id="l-b2-cancel" data-r="0.025 0.355 0.08 0.05" data-z="2.6" data-dx="0.08" style="--i:1"></div>
+        <div class="lens" id="l-b2-term" data-r="0.62 0.45 0.32 0.14" data-z="1.5" data-dx="-0.06" style="--i:2"></div>
+        <figcaption class="br">Bukti RN-26</figcaption>
+      </figure>
+    </div>
+    <div class="stack-c">
+      <div class="callout ok reveal" style="--i:6" data-to="l-b2-banner">
+        <b>Pesan sukses tampil</b>
+        <span>Registration submitted. Your seat is reserved.</span>
       </div>
-    </section>
-
-    <!-- ===================================================================
-         SLIDE 06 — DEFECT UTAMA #2 (BUG-01) & U-6
-         =================================================================== -->
-    <section class="slide" data-speaker="Raditya" data-time="1:00">
-      <header class="slide-header">
-        <div class="slide-kicker">03 · Defect Utama (2/2)</div>
-        <div class="slide-meta">
-          <span>RADITYA · 2 MNT (BAG. 2/2)</span>
-          <span>06 / 13</span>
-        </div>
-      </header>
-
-      <div class="slide-body">
-        <h2 class="slide-title slide-title--wide reveal">
-          BUG-01 memotong input diam-diam; U-6 membiarkan sesi lewat tetap berlabel Active
-        </h2>
-
-        <div class="grid-2 reveal">
-          <!-- BUG-01 -->
-          <div class="card card--amber">
-            <div style="display:flex; justify-content:space-between; align-items:center;">
-              <span class="card-label">BUG-01 · TC-20 · REQ-STD-07 / BR-05</span>
-              <span class="id-chip chip-amber">SEVERITY RENDAH</span>
-            </div>
-            <div class="card-title">Learning goal &gt;500 karakter terpotong tanpa peringatan</div>
-            <p class="small-text">
-              <strong>Langkah:</strong> Tempel teks 501 karakter (berakhir <span class="mono">" az"</span>) ke form ubah goal lalu simpan.<br />
-              <strong>Expected vs Actual:</strong> Seharusnya ditolak dengan pesan validasi; nyatanya huruf <span class="mono">z</span> terbuang diam-diam dan versi terpotong langsung menimpa goal lama.<br />
-              <strong>Dampak:</strong> Integritas pesan pengguna hilang tanpa disadari, tanpa penghitung karakter.
-            </p>
-            <div class="evidence-frame" style="flex:1; margin-top:4px;">
-              <img src="assets/screenshots/bug01-silent-truncate.png" alt="Bukti PG-6: Teks 501 karakter terpotong di huruf a terakhir" />
-              <div class="evidence-caption">
-                <span>Huruf "z" ke-501 hilang; dropdown juga hanya tulis "10 seats" (U-2)</span>
-                <span>Bukti PG-6</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- U-6 -->
-          <div class="card card--signal">
-            <div style="display:flex; justify-content:space-between; align-items:center;">
-              <span class="card-label">U-6 · TC-15 &amp; TC-17 · Jembatan ke Tugas 7</span>
-              <span class="id-chip chip-signal">KONFLIK UI vs SERVER</span>
-            </div>
-            <div class="card-title">Sesi lewat tenggat tetap berlabel Active &amp; bisa dipilih</div>
-            <p class="small-text">
-              <strong>Langkah:</strong> Buka detail workshop atau form registrasi untuk sesi &lt;24 jam / sudah lewat.<br />
-              <strong>Expected vs Actual:</strong> Sesi tutup seharusnya nonaktif di UI; nyatanya tetap muncul sebagai <span class="mono">active</span> di dropdown dan baru ditolak server saat dikirim.<br />
-              <strong>Dampak:</strong> Di Tugas 6 tampak minor, tetapi di Tugas 7 menjadi penyebab utama <strong>80% kegagalan T1</strong>.
-            </p>
-            <div class="evidence-frame" style="flex:1; margin-top:4px;">
-              <img src="assets/screenshots/u6-24h-rejection.png" alt="Bukti RN-13: Sesi 13 Nov berlabel active di dropdown tetapi ditolak batas 24 jam" />
-              <div class="evidence-caption">
-                <span>Dropdown menampilkan "active", server menolak batas 24 jam</span>
-                <span>Bukti RN-13</span>
-              </div>
-            </div>
-          </div>
-        </div>
+      <div class="callout reveal" style="--i:7" data-to="l-b2-term">
+        <b>Tidak ada registrasi baru</b>
+        <span>riwayat tidak bertambah, juga setelah refresh</span>
       </div>
+    </div>
+    <div class="ea-row">
+      <div class="ea exp reveal" style="--i:9"><div class="ea-h"><i data-icon="circle-check"></i>Expected</div>
+        <ul class="list tight"><li>registrasi baru berstatus Submitted</li><li>atau ditolak dengan pesan yang jelas</li></ul></div>
+      <div class="ea act reveal" style="--i:10"><div class="ea-h"><i data-icon="circle-x"></i>Actual</div>
+        <ul class="list tight"><li>pesan sukses tampil</li><li>registrasi tetap Cancelled dan terminal</li></ul></div>
+      <div class="ea why reveal" style="--i:11"><div class="ea-h"><i data-icon="user-round-x"></i>Dampak bagi pengguna</div>
+        <ul class="list tight"><li>mengira memegang kursi padahal tidak terdaftar</li><li>direplikasi ulang, RN-27 sampai RN-30</li></ul></div>
+    </div>
+  </div>
+  <aside class="notes">BUG-02 ditemukan lewat kasus eksplorasi TC-27, turunan TC-16. Setelah registrasi dibatalkan, tombol Back membuka lagi form registrasi, lalu form dikirim. Muncul pesan Registration submitted, Your seat is reserved, tetapi yang tampil registrasi SH-RPZPGT5IRSLU yang tetap Cancelled dan terminal, riwayat tidak bertambah, dan tidak ada registrasi baru, juga setelah refresh. Severity tinggi karena konfirmasi sukses palsu pada fungsi inti. Kami replikasi dari awal dengan registrasi SH-QZZDFQWTHKKH dan hasilnya sama.</aside>
+</section>
 
-      <footer class="slide-footer">
-        <span>Catatan: BUG-01 lolos aturan 500 char di DB, tetapi melanggar umpan balik validasi</span>
-        <span>Slide 06 / 13</span>
-      </footer>
-
-      <div class="slide-notes-data">
-        Di kiri, BUG-01: saat kami paste 501 karakter, huruf terakhir 'z' terpotong diam-diam lalu tersimpan. Di kanan, U-6: sesi yang sudah lewat tenggat 24 jam masih berlabel 'active' dan bisa dipilih di dropdown, baru ditolak server sesudah klik submit. Di Tugas 6 ini tampak seperti isu kecil—tapi lihat apa yang terjadi saat diuji ke pengguna nyata di Tugas 7. Pison akan melanjutkannya.
+<!-- 6 -->
+<section class="slide s-duo" data-section="3" data-speaker="Raditya" data-time="1.00" data-title="BUG-01 dan U-6">
+  <header class="head">
+    <div class="kicker reveal" style="--i:0"><span class="chip sec3">03 Defect utama</span></div>
+    <h2 class="title reveal" style="--i:1">BUG-01 memotong input tanpa pesan, U-6 menampilkan sesi yang sudah tutup sebagai active</h2>
+  </header>
+  <div class="body">
+    <div class="duo-col">
+      <div class="duo-h reveal" style="--i:2"><span class="mono id">BUG-01</span><span class="chip sev-lo">Severity Rendah</span><span class="muted">TC-20, BR-05</span></div>
+      <figure class="shot focus reveal" style="--i:3; width:500px">
+        <img src="assets/img/bug01-pg6.png" alt="Bukti PG-6, field learning goal setelah paste 501 karakter">
+        <div class="lens" id="l-b1-end" data-r="0.56 0.54 0.38 0.065" data-z="1.7" data-dx="-0.12" style="--i:0"></div>
+        <figcaption class="br">Bukti PG-6</figcaption>
+      </figure>
+      <div class="stack-c">
+        <div class="callout bad reveal" style="--i:5" data-to="l-b1-end"><b>Huruf z ke-501 terbuang</b><span>field hanya memuat 500 karakter</span></div>
+        <div class="callout reveal" style="--i:6"><b>Save tetap berhasil</b><span>goal lama terganti versi terpotong</span></div>
       </div>
-    </section>
-
-    <!-- ===================================================================
-         SLIDE 07 — DESAIN USABILITY TESTING
-         =================================================================== -->
-    <section class="slide" data-speaker="Pison" data-time="1:30">
-      <header class="slide-header">
-        <div class="slide-kicker">04 · Usability Testing (Rencana Studi)</div>
-        <div class="slide-meta">
-          <span>PISON · 1,5 MNT</span>
-          <span>07 / 13</span>
-        </div>
-      </header>
-
-      <div class="slide-body">
-        <h2 class="slide-title slide-title--wide reveal">
-          Lima pengguna baru menguji 5 task inti secara moderated think-aloud
-        </h2>
-
-        <div class="grid-2 reveal">
-          <div class="stack">
-            <div class="card">
-              <div class="card-label">Tujuan &amp; Lingkungan Pengujian (24–25 Nov 2026)</div>
-              <ul class="clean-list">
-                <li><strong>Tujuan (ISO 9241-11):</strong> mengukur <em>effectiveness</em>, <em>efficiency</em>, <em>satisfaction</em> (SEQ &amp; SUS), serta <em>learnability</em> dan <em>error tolerance</em> pada peran Student.</li>
-                <li><strong>Protokol:</strong> <em>moderated think-aloud</em> dengan consent form, rekaman layar tanpa wajah, SEQ setelah tiap task, SUS + wawancara pasca-tes.</li>
-                <li><strong>Lingkungan:</strong> P1–P4 tatap muka (Chrome, Win 11); P5 remote <em>screen-share</em> (Safari, macOS).</li>
-              </ul>
-            </div>
-
-            <div class="card card--tint" style="padding:12px 16px;">
-              <div class="card-label">Profil Responden Anonim (Belum Pernah Pakai SkillHub)</div>
-              <table class="swiss-table" style="margin-top:4px;">
-                <thead>
-                  <tr>
-                    <th>Kode</th>
-                    <th>Program Studi</th>
-                    <th>Akun Uji</th>
-                    <th>Status Foundation</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr><td class="mono"><strong>P1</strong></td><td>Ilmu Komputer</td><td class="mono">student6</td><td>Belum selesai</td></tr>
-                  <tr><td class="mono"><strong>P2</strong></td><td>Ilmu Komputer</td><td class="mono">student3</td><td>Selesai</td></tr>
-                  <tr><td class="mono"><strong>P3</strong></td><td>Ilmu Komputer</td><td class="mono">student4</td><td>Selesai</td></tr>
-                  <tr><td class="mono"><strong>P4</strong></td><td>Ilmu Komputer</td><td class="mono">student9</td><td>Belum selesai</td></tr>
-                  <tr><td class="mono"><strong>P5</strong></td><td>Psikologi (UNY)</td><td class="mono">student10</td><td>Belum selesai</td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-
-          <div class="stack">
-            <div class="card card--forest">
-              <div class="card-label">5 Skenario Task &amp; Batas Waktu Sukses</div>
-              <table class="swiss-table" style="margin-top:4px;">
-                <thead>
-                  <tr>
-                    <th>ID</th>
-                    <th>Tujuan Skenario (Tanpa Menyebut Menu)</th>
-                    <th>Batas</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr><td class="mono"><strong>T1</strong></td><td>Cari workshop QA terbuka, sebut tanggal sesi terdekat &amp; sisa kursinya.</td><td class="mono">4 mnt</td></tr>
-                  <tr><td class="mono"><strong>T2</strong></td><td>Cek kelayakan ikut <em>Design Thinking Studio</em> beserta alasannya.</td><td class="mono">3 mnt</td></tr>
-                  <tr><td class="mono"><strong>T3</strong></td><td>Daftar pada sesi T1 dengan <em>learning goal</em> &amp; konfirmasi.</td><td class="mono">4 mnt</td></tr>
-                  <tr><td class="mono"><strong>T4</strong></td><td>Ubah <em>learning goal</em> tanpa membatalkan pendaftaran.</td><td class="mono">4 mnt</td></tr>
-                  <tr><td class="mono"><strong>T5</strong></td><td>Batalkan pendaftaran dan pastikan pembatalan berhasil.</td><td class="mono">3 mnt</td></tr>
-                </tbody>
-              </table>
-            </div>
-
-            <div class="card card--amber" style="padding:12px 16px;">
-              <div class="card-label">Catatan Metodologis (Ukuran Sampel)</div>
-              <p class="small-text">
-                Sampel kecil (<strong>n = 5</strong>, melebihi minimal 3 responden tugas) cukup untuk mengungkap masalah usabilitas utama secara kualitatif, <strong>tetapi belum cukup untuk kesimpulan statistik</strong> atau generalisasi populasi.
-              </p>
-            </div>
-          </div>
-        </div>
+      <ol class="steps-mini reveal" style="--i:7">
+        <li>siapkan teks 501 karakter berakhiran az</li>
+        <li>tempel ke field goal di Change session or goal</li>
+        <li>centang konfirmasi, klik Save changes</li>
+      </ol>
+      <ul class="ea-mini reveal" style="--i:8">
+        <li><span class="k exp">Expected</span>ditolak, goal lama tetap tersimpan</li>
+        <li><span class="k act">Actual</span>terpotong diam-diam lalu tersimpan</li>
+        <li><span class="k why">Dampak</span>isi masukan berubah tanpa sepengetahuan pengguna</li>
+      </ul>
+    </div>
+    <div class="duo-col">
+      <div class="duo-h reveal" style="--i:8"><span class="mono id">U-6</span><span class="chip sev-mid">Pengamatan usabilitas</span><span class="muted">TC-15, TC-17</span></div>
+      <figure class="shot focus reveal" style="--i:9; width:500px">
+        <img src="assets/img/u6-rn13.png" alt="Bukti RN-13, sesi kurang dari 24 jam ditolak server">
+        <div class="lens" id="l-u6-err" data-r="0.04 0.06 0.48 0.09" data-z="1.55" data-dx="0.14" style="--i:0"></div>
+        <div class="lens" id="l-u6-drop" data-r="0.05 0.48 0.56 0.06" data-z="1.5" data-dx="0.12" style="--i:1"></div>
+        <figcaption class="br">Bukti RN-13</figcaption>
+      </figure>
+      <div class="stack-c">
+        <div class="callout reveal" style="--i:11" data-to="l-u6-err"><b>Baru ditolak saat dikirim</b><span>registrasi tutup 24 jam sebelum sesi</span></div>
+        <div class="callout bad reveal" style="--i:12" data-to="l-u6-drop"><b>Pilihan tertulis active</b><span>sesi 13 Nov 13.30 masih bisa dipilih</span></div>
       </div>
+      <ol class="steps-mini reveal" style="--i:13">
+        <li>buka QA-7K2-O, klik Reserve a seat</li>
+        <li>pilih sesi 13 Nov 13.30, kurang dari 24 jam lagi</li>
+        <li>isi goal valid, centang konfirmasi, kirim</li>
+      </ol>
+      <ul class="ea-mini reveal" style="--i:14">
+        <li><span class="k exp">Expected</span>sesi tutup tidak dapat dipilih</li>
+        <li><span class="k act">Actual</span>tertulis active, baru ditolak setelah dikirim</li>
+        <li><span class="k why">Tugas 7</span>teramati lagi pada T1, P1 dan P2</li>
+      </ul>
+    </div>
+  </div>
+  <aside class="notes">Di kiri BUG-01. Teks 501 karakter yang ditempel ke form ubah goal terpotong menjadi 500, huruf z terbuang tanpa pemberitahuan, dan Save tetap berhasil. Severity rendah karena aturan 500 karakter tidak dilanggar, tetapi isi masukan berubah tanpa sepengetahuan pengguna. Di kanan U-6, pengamatan usabilitas dari TC-15 dan TC-17. Sesi yang tenggatnya lewat tetap berlabel active dan bisa dipilih, baru ditolak saat dikirim. Di Tugas 7 hal yang sama teramati lagi pada T1. Serahkan ke Pison.</aside>
+</section>
 
-      <footer class="slide-footer">
-        <span>Data responden dianonimkan (P1–P5) · Tanpa nama, wajah, atau suara</span>
-        <span>Slide 07 / 13</span>
-      </footer>
-
-      <div class="slide-notes-data">
-        Untuk Tugas 7, kami menguji 5 mahasiswa baru (4 Ilkom, 1 Psikologi UNY) secara moderated think-aloud pada 5 skenario realistis. Status foundation sengaja divariasikan agar kami bisa menguji pemahaman prasyarat di T2. Kami juga jujur di awal: n=5 sangat efektif untuk menemukan usability problem utama, tetapi belum cukup untuk menarik kesimpulan statistik.
+<!-- 7 -->
+<section class="slide s-study" data-section="4" data-speaker="Pison" data-time="1.20" data-title="Studi usability">
+  <header class="head">
+    <div class="kicker reveal" style="--i:0"><span class="chip sec4">04 Usability testing</span></div>
+    <h2 class="title reveal" style="--i:1">Lima pengguna baru mengerjakan lima task inti secara moderated think aloud</h2>
+  </header>
+  <div class="body">
+    <div class="col">
+      <div class="three" data-scene="pawns" data-aspect="1.55">
+        <span class="pin lbl" id="pin-p1" data-obj="p0" data-label="P1" data-sub="Ilmu Komputer"></span>
+        <span class="pin lbl hi" id="pin-p2" data-obj="p1" data-label="P2" data-sub="Ilmu Komputer"></span>
+        <span class="pin lbl" id="pin-p3" data-obj="p2" data-label="P3" data-sub="Ilmu Komputer"></span>
+        <span class="pin lbl hi" id="pin-p4" data-obj="p3" data-label="P4" data-sub="Ilmu Komputer"></span>
+        <span class="pin lbl" id="pin-p5" data-obj="p4" data-label="P5" data-sub="Psikologi"></span>
       </div>
-    </section>
-
-    <!-- ===================================================================
-         SLIDE 08 — HASIL METRIK USABILITY
-         =================================================================== -->
-    <section class="slide" data-speaker="Pison" data-time="1:00">
-      <header class="slide-header">
-        <div class="slide-kicker">05 · Hasil Usability Testing (Metrik)</div>
-        <div class="slide-meta">
-          <span>PISON · 2 MNT (BAG. 1/2)</span>
-          <span>08 / 13</span>
-        </div>
-      </header>
-
-      <div class="slide-body">
-        <h2 class="slide-title slide-title--wide reveal">
-          Daftar hingga batal 100% sukses, tetapi mencari sesi terdekat jatuh ke <span class="accent-red">20%</span>
-        </h2>
-
-        <div class="grid-2--asymmetric reveal">
-          <!-- Left: Completion Rate visual + Metrics table -->
-          <div class="stack">
-            <div class="card">
-              <div class="card-label">Completion Rate per Task (n = 5)</div>
-              <div class="stack" style="gap:8px; margin-top:4px;">
-                <div class="bar-row">
-                  <span class="mono"><strong>T1</strong></span>
-                  <div class="bar-track"><div class="bar-fill bar-fill--signal" style="width:20%;"></div></div>
-                  <span class="mono accent-red"><strong>20%</strong></span>
-                </div>
-                <div class="bar-row">
-                  <span class="mono"><strong>T2</strong></span>
-                  <div class="bar-track"><div class="bar-fill bar-fill--amber" style="width:60%;"></div></div>
-                  <span class="mono accent-amber"><strong>60%</strong></span>
-                </div>
-                <div class="bar-row">
-                  <span class="mono"><strong>T3</strong></span>
-                  <div class="bar-track"><div class="bar-fill" style="width:100%;"></div></div>
-                  <span class="mono accent-forest"><strong>100%</strong></span>
-                </div>
-                <div class="bar-row">
-                  <span class="mono"><strong>T4</strong></span>
-                  <div class="bar-track"><div class="bar-fill" style="width:100%;"></div></div>
-                  <span class="mono accent-forest"><strong>100%</strong></span>
-                </div>
-                <div class="bar-row">
-                  <span class="mono"><strong>T5</strong></span>
-                  <div class="bar-track"><div class="bar-fill" style="width:100%;"></div></div>
-                  <span class="mono accent-forest"><strong>100%</strong></span>
-                </div>
-              </div>
-            </div>
-
-            <div class="card" style="padding:10px 14px;">
-              <div class="card-label">Ringkasan Efisiensi, Error, Bantuan, &amp; SEQ (1–7)</div>
-              <table class="swiss-table" style="margin-top:4px;">
-                <thead>
-                  <tr>
-                    <th>Task</th>
-                    <th>Median Sukses</th>
-                    <th>Err / Att</th>
-                    <th>Bantuan</th>
-                    <th>SEQ</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr class="row-highlight">
-                    <td class="mono"><strong>T1</strong></td>
-                    <td class="mono">50,4 dtk (n=1)*</td>
-                    <td class="mono accent-red"><strong>2,2</strong> (11)</td>
-                    <td class="mono">1</td>
-                    <td class="mono">5,6</td>
-                  </tr>
-                  <tr>
-                    <td class="mono"><strong>T2</strong></td>
-                    <td class="mono">123,0 dtk (n=3)</td>
-                    <td class="mono">0,6 (3)</td>
-                    <td class="mono">2</td>
-                    <td class="mono">6,0</td>
-                  </tr>
-                  <tr>
-                    <td class="mono"><strong>T3</strong></td>
-                    <td class="mono">47,2 dtk (n=5)</td>
-                    <td class="mono">1,0 (5)</td>
-                    <td class="mono">0</td>
-                    <td class="mono">6,8</td>
-                  </tr>
-                  <tr>
-                    <td class="mono"><strong>T4</strong></td>
-                    <td class="mono">36,0 dtk (n=5)</td>
-                    <td class="mono">0,4 (2)</td>
-                    <td class="mono">0</td>
-                    <td class="mono">6,8</td>
-                  </tr>
-                  <tr>
-                    <td class="mono"><strong>T5</strong></td>
-                    <td class="mono">20,7 dtk (n=5)</td>
-                    <td class="mono">0,0 (0)</td>
-                    <td class="mono">0</td>
-                    <td class="mono">7,0</td>
-                  </tr>
-                </tbody>
-              </table>
-              <div class="small-text" style="font-size:var(--micro-size); margin-top:4px;">
-                *Percobaan T1 yang gagal memakan 108,0 hingga 635,5 detik. Error terbanyak: salah baca (B: 8) &amp; validasi (V: 7).
-              </div>
-            </div>
-          </div>
-
-          <!-- Right: SUS Chart + Paradox Callout -->
-          <div class="stack">
-            <div class="card card--forest">
-              <div style="display:flex; justify-content:space-between; align-items:baseline;">
-                <span class="card-label">Skor SUS per Responden (0–100)</span>
-                <span class="mono accent-forest" style="font-size:clamp(22px,2.4vw,34px); font-weight:800;">79,5</span>
-              </div>
-              <div class="small-text" style="margin-top:-6px;">Rata-rata <strong>Good</strong> · di atas benchmark <strong>68</strong> (rentang 75,0–85,0)</div>
-              <div class="stack" style="gap:7px; margin-top:6px;">
-                <div class="bar-row"><span class="mono">P1</span><div class="bar-track"><div class="bar-fill" style="width:77.5%;"></div></div><span class="mono">77,5</span></div>
-                <div class="bar-row"><span class="mono">P2</span><div class="bar-track"><div class="bar-fill" style="width:75%;"></div></div><span class="mono">75,0</span></div>
-                <div class="bar-row"><span class="mono">P3</span><div class="bar-track"><div class="bar-fill" style="width:85%;"></div></div><span class="mono">85,0</span></div>
-                <div class="bar-row"><span class="mono">P4</span><div class="bar-track"><div class="bar-fill" style="width:77.5%;"></div></div><span class="mono">77,5</span></div>
-                <div class="bar-row"><span class="mono">P5</span><div class="bar-track"><div class="bar-fill" style="width:82.5%;"></div></div><span class="mono">82,5</span></div>
-              </div>
-            </div>
-
-            <div class="card card--signal">
-              <div class="card-label">Temuan Kunci: Paradoks Persepsi vs Kinerja</div>
-              <p class="body-text">
-                SUS rata-rata <strong>79,5</strong> dan SEQ T1 <strong>5,6</strong> terlihat tinggi — padahal T1 hanya 20% sukses. <strong>P5 memberi SEQ 7 dan P2 memberi 5 meski keduanya gagal</strong> karena mereka <em>tidak sadar jawabannya salah</em> (<em>false confidence</em>).
-              </p>
-            </div>
-          </div>
-        </div>
+      <div class="legend reveal" style="--i:10">
+        <span><i class="sw lime"></i>akun sudah foundation</span>
+        <span><i class="sw sky"></i>akun belum foundation</span>
+        <span><i class="sw ring"></i>sesi remote</span>
       </div>
-
-      <footer class="slide-footer">
-        <span>Total 21 error tercatat di seluruh sesi (19 error terkonsentrasi di T1–T3)</span>
-        <span>Slide 08 / 13</span>
-      </footer>
-
-      <div class="slide-notes-data">
-        Lihat kontras grafiknya: alur transaksi T3–T5 sempurna 100% dengan waktu cepat (20–47 detik) dan SEQ hampir 7. Masalahnya terkonsentrasi di tahap membaca informasi: T1 jatuh ke 20% (hanya 1 dari 5 sukses) dan T2 ke 60%. Yang paling menarik: SUS rata-rata 79,5 (di atas 68) dan P5 memberi SEQ 7 padahal gagal T1! Artinya desain UI membuat pengguna merasa yakin, padahal mereka salah pilih sesi dan salah baca kursi.
+      <ul class="env reveal" style="--i:11">
+        <li><i data-icon="users"></i>P1 sampai P4 tatap muka, Chrome, Windows 11, 24 Nov 2026</li>
+        <li><i data-icon="monitor-smartphone"></i>P5 remote berbagi layar, Safari, macOS, 25 Nov 2026</li>
+      </ul>
+    </div>
+    <div class="col">
+      <div class="card tight reveal" style="--i:2">
+        <div class="card-h"><i data-icon="target"></i>Tujuan, ISO 9241-11</div>
+        <div class="pills"><span>effectiveness</span><span>efficiency</span><span>satisfaction</span><span>learnability</span><span>error tolerance</span></div>
       </div>
-    </section>
+      <div class="seqflow reveal" style="--i:3"><span>consent</span><i data-icon="arrow-right"></i><span>T1 sampai T5 dan SEQ</span><i data-icon="arrow-right"></i><span>SUS</span><i data-icon="arrow-right"></i><span>wawancara</span></div>
+      <ol class="tasks reveal" style="--i:4">
+        <li><span class="tid">T1</span>cari sesi terdekat yang bisa didaftar dan sisa kursinya</li>
+        <li><span class="tid">T2</span>cek boleh ikut Design Thinking Studio</li>
+        <li><span class="tid">T3</span>daftar pada sesi dari T1</li>
+        <li><span class="tid">T4</span>ubah learning goal tanpa membatalkan</li>
+        <li><span class="tid">T5</span>batalkan dan pastikan berhasil</li>
+      </ol>
+      <div class="honest reveal" style="--i:5"><i data-icon="info"></i><div><b>Sampel kecil, n = 5</b><span>cukup untuk menemukan problem, belum cukup untuk kesimpulan statistik</span></div></div>
+    </div>
+  </div>
+  <aside class="notes">Tugas 7 menguji apakah pengguna baru dapat mencapai tujuannya dengan mudah, mengacu ISO 9241-11. Lima responden belum pernah membuka SkillHub, dianonimkan sebagai P1 sampai P5. Empat mahasiswa Ilmu Komputer, satu mahasiswa Psikologi. Status foundation akun dicatat karena menentukan jawaban benar T2. Setiap sesi diawali consent, lalu lima task dengan SEQ setelah tiap task, SUS setelah task terakhir, dan wawancara singkat. Sampel lima orang cukup untuk menemukan problem, tetapi belum cukup untuk kesimpulan statistik.</aside>
+</section>
 
-    <!-- ===================================================================
-         SLIDE 09 — USABILITY PROBLEM UTAMA
-         =================================================================== -->
-    <section class="slide" data-speaker="Pison" data-time="1:00">
-      <header class="slide-header">
-        <div class="slide-kicker">05 · Hasil Usability Testing (Problem Utama)</div>
-        <div class="slide-meta">
-          <span>PISON · 2 MNT (BAG. 2/2)</span>
-          <span>09 / 13</span>
-        </div>
-      </header>
-
-      <div class="slide-body">
-        <h2 class="slide-title slide-title--wide reveal">
-          Tiga masalah kejelasan informasi (<span style="white-space:nowrap;">UP-01</span>, <span style="white-space:nowrap;">UP-02</span>, <span style="white-space:nowrap;">UP-03</span>) memicu mayoritas kegagalan
-        </h2>
-
-        <div class="grid-3 reveal">
-          <!-- UP-01 -->
-          <div class="card card--signal">
-            <div style="display:flex; justify-content:space-between; align-items:center;">
-              <span class="id-chip chip-signal">UP-01 · SEV 4</span>
-              <span class="mono small-text"><strong>5 / 5</strong> responden</span>
-            </div>
-            <div class="card-title">Sesi lewat &amp; inactive tampil paling atas berlabel Active</div>
-            <p class="small-text">
-              P2 memilih 17 Nov (sudah lewat); P1 &amp; P4 memilih sesi lewat/inactive lalu ditolak server; P1 menyerah di 635,5 dtk.
-            </p>
-            <blockquote class="quote quote--signal" style="margin-top:auto;">
-              "Aku kira yang paling dekat dengan sekarang saja yang ditampilkan, ternyata yang sudah selesai juga tetap ditampilkan."
-              <span class="quote-cite">— P2, wawancara pasca-tes</span>
-            </blockquote>
-          </div>
-
-          <!-- UP-02 -->
-          <div class="card card--amber">
-            <div style="display:flex; justify-content:space-between; align-items:center;">
-              <span class="id-chip chip-amber">UP-02 · SEV 3</span>
-              <span class="mono small-text"><strong>4 / 5</strong> responden</span>
-            </div>
-            <div class="card-title">Format "11 / 12 seats remaining" dibaca sebagai terisi</div>
-            <p class="small-text">
-              P4 &amp; P5 membaca <span class="mono">11/12</span> sebagai <em>sisa 1 kursi</em>; P1 mengira penuh. Dropdown menulis <span class="mono">11 seats</span>, form ubah <span class="mono">10 seats</span>.
-            </p>
-            <blockquote class="quote" style="margin-top:auto;">
-              "Kalau remaining harusnya tulis aja remaining-nya berapa. Gak usah ada atau-atau, jadi bingung."
-              <span class="quote-cite">— P4, alasan SEQ rendah T1</span>
-            </blockquote>
-          </div>
-
-          <!-- UP-03 -->
-          <div class="card card--amber">
-            <div style="display:flex; justify-content:space-between; align-items:center;">
-              <span class="id-chip chip-amber">UP-03 · SEV 3</span>
-              <span class="mono small-text"><strong>4 / 5</strong> responden</span>
-            </div>
-            <div class="card-title">Prasyarat foundation memakai istilah teknis &amp; membingungkan</div>
-            <p class="small-text">
-              Teks <em>"seeded foundation_completed attribute"</em> memperlambat P1, P4, P5 hingga 123–208,7 dtk; P3 berhenti di <em>"meets prerequisite"</em> tanpa sadar sesi kosong.
-            </p>
-            <blockquote class="quote" style="margin-top:auto;">
-              "Harapanku di skenario dua seharusnya ada bagian Requirements yang benar-benar jelas."
-              <span class="quote-cite">— P5, wawancara pasca-tes</span>
-            </blockquote>
-          </div>
-        </div>
-
-        <div class="card card--tint reveal" style="margin-top:clamp(10px,1.5vh,18px); padding:10px 16px; flex-shrink:0;">
-          <div class="small-text">
-            <strong>Problem minor lainnya (Sev 1–2):</strong>
-            <span class="mono">UP-04</span> (2/5, Sev 2: <em>No upcoming session</em> tanpa alasan) ·
-            <span class="mono">UP-05</span> (3/5, Sev 2: search <span class="mono">"qa testing"</span> hasil 0) ·
-            <span class="mono">UP-06</span> (1/5, Sev 2: aturan 24 jam tak jelas) ·
-            <span class="mono">UP-07</span> (2/5, Sev 2: batal langsung terminal tanpa konfirmasi) ·
-            <span class="mono">UP-08</span> (1/5, Sev 1: form ubah reset centang).
-          </div>
-        </div>
+<!-- 8 -->
+<section class="slide s-metric" data-section="5" data-speaker="Pison" data-time="0.45" data-title="Completion dan time on task">
+  <header class="head">
+    <div class="kicker reveal" style="--i:0"><span class="chip sec5">05 Hasil usability</span></div>
+    <h2 class="title reveal" style="--i:1">Mendaftar sampai membatalkan sudah mudah, tetapi T1 hanya berhasil pada 1 dari 5 responden</h2>
+  </header>
+  <div class="body">
+    <div class="col">
+      <div class="three" data-scene="bars" data-aspect="1.6">
+        <span class="pin lbl" data-obj="b0" data-label="20%"></span>
+        <span class="pin lbl" data-obj="b1" data-label="60%"></span>
+        <span class="pin lbl" data-obj="b2" data-label="100%"></span>
+        <span class="pin lbl" data-obj="b3" data-label="100%"></span>
+        <span class="pin lbl" data-obj="b4" data-label="100%"></span>
+        <span class="pin" id="pin-t1base" data-obj="b0base" data-r="0.25"></span>
       </div>
-
-      <footer class="slide-footer">
-        <span>Skala Severity Nielsen 0–4 (0: bukan masalah, 3: Major, 4: Catastrophe)</span>
-        <span>Slide 09 / 13</span>
-      </footer>
-
-      <div class="slide-notes-data">
-        Dari 8 usability problem yang kami temukan, 3 teratas menjelaskan hampir semua kegagalan. UP-01 (Catastrophe, 5/5 responden): sesi lewat tampil di baris atas dengan label Active. UP-02 (Major, 4/5): format "11 / 12 seats remaining" dibaca terbalik sebagai 11 terisi, sisa 1. UP-03 (Major, 4/5): jargon teknis "seeded foundation_completed attribute" bikin mahasiswa bingung apakah boleh ikut. Sekarang Raditya akan menghubungkan temuan Tugas 6 dan 7.
+      <div class="bar-foot">
+        <div class="callout bad reveal" style="--i:8" data-to="pin-t1base"><b>T1 gagal pada 4 responden</b><span>2,2 error per percobaan, terbanyak salah baca</span></div>
+        <div class="axis-cap reveal" style="--i:3">completion rate per task<br>n = 5 responden</div>
       </div>
-    </section>
-
-    <!-- ===================================================================
-         SLIDE 10 — KETERKAITAN DUA PENGUJIAN
-         =================================================================== -->
-    <section class="slide" data-speaker="Raditya" data-time="0:45">
-      <header class="slide-header">
-        <div class="slide-kicker">06 · Sintesis (Keterkaitan Tugas 6 &amp; Tugas 7)</div>
-        <div class="slide-meta">
-          <span>RADITYA · 0,75 MNT</span>
-          <span>10 / 13</span>
+    </div>
+    <div class="col">
+      <table class="mtable reveal" style="--i:2">
+        <thead><tr><th>Task</th><th>Median waktu sukses</th><th>Error per percobaan</th><th>SEQ</th></tr></thead>
+        <tbody>
+          <tr class="bad"><td>T1</td><td>50,4 dtk <small>n 1</small></td><td>2,2</td><td><span class="seq" style="--v:5.6">5,6</span></td></tr>
+          <tr class="warn"><td>T2</td><td>123,0 dtk <small>n 3</small></td><td>0,6</td><td><span class="seq" style="--v:6.0">6,0</span></td></tr>
+          <tr><td>T3</td><td>47,2 dtk <small>n 5</small></td><td>1,0</td><td><span class="seq" style="--v:6.8">6,8</span></td></tr>
+          <tr><td>T4</td><td>36,0 dtk <small>n 5</small></td><td>0,4</td><td><span class="seq" style="--v:6.8">6,8</span></td></tr>
+          <tr><td>T5</td><td>20,7 dtk <small>n 5</small></td><td>0,0</td><td><span class="seq" style="--v:7">7,0</span></td></tr>
+        </tbody>
+      </table>
+      <div class="card reveal" style="--i:4">
+        <div class="card-h"><i data-icon="triangle-alert"></i>21 error, hampir semuanya di T1 sampai T3</div>
+        <div class="stack">
+          <span class="seg b" style="--w:8">B 8</span><span class="seg v" style="--w:7">V 7</span><span class="seg s" style="--w:4">S 4</span><span class="seg n" style="--w:2">N 2</span>
         </div>
-      </header>
-
-      <div class="slide-body">
-        <h2 class="slide-title slide-title--wide reveal">
-          Temuan minor di black-box berubah menjadi catastrophe saat dipakai manusia
-        </h2>
-
-        <div class="grid-3 reveal">
-          <!-- Only Validation -->
-          <div class="card">
-            <div class="card-label">Hanya di Validation (Tugas 6)</div>
-            <div class="card-title">Edge-case teknis &amp; keamanan</div>
-            <ul class="clean-list" style="margin-top:4px;">
-              <li><span class="id-chip chip-signal">BUG-02</span> Re-submit via tombol Back memberi pesan sukses palsu.</li>
-              <li><span class="id-chip chip-amber">BUG-01</span> Paste 501 karakter dipotong diam-diam.</li>
-              <li><span class="id-chip chip-forest">TC-26</span> Uji otorisasi akses URL registrasi akun lain (<span class="mono">403</span>).</li>
-            </ul>
-            <p class="small-text" style="margin-top:auto; padding-top:8px; border-top:1px solid var(--rule);">
-              Pengguna biasa jarang mengetes 501 karakter atau memanipulasi URL — <strong>black-box wajib untuk menjaring risiko ini.</strong>
-            </p>
-          </div>
-
-          <!-- Overlap -->
-          <div class="card card--signal">
-            <div class="card-label">Muncul di Kedua Pengujian</div>
-            <div class="card-title">Inkonsistensi UI → kegagalan nyata</div>
-            <ul class="clean-list" style="margin-top:4px;">
-              <li><span class="mono"><strong>U-6 → UP-01</strong></span> (Sev 4): sesi lewat berlabel Active menjatuhkan T1 ke <strong>20%</strong>.</li>
-              <li><span class="mono"><strong>U-2 → UP-02</strong></span> (Sev 3): format kursi tak konsisten dibaca terbalik oleh 4/5 orang.</li>
-              <li><span class="mono"><strong>U-4 → UP-07</strong></span> (Sev 2): pesan <em>"Registration updated"</em> membuat P5 ragu batal berhasil.</li>
-              <li><span class="mono"><strong>U-3 → UP-08</strong></span> (Sev 1): tanpa penghitung karakter.</li>
-            </ul>
-            <p class="small-text" style="margin-top:auto; padding-top:8px; border-top:1px solid var(--rule);">
-              <strong>Defect/catatan UI di Tugas 6 menjadi penyebab langsung usability problem di Tugas 7.</strong>
-            </p>
-          </div>
-
-          <!-- Only Usability -->
-          <div class="card card--forest">
-            <div class="card-label">Hanya di Usability (Tugas 7)</div>
-            <div class="card-title">Model mental &amp; bahasa pengguna</div>
-            <ul class="clean-list" style="margin-top:4px;">
-              <li><span class="id-chip chip-amber">UP-03</span> Jargon <em>"seeded foundation_completed attribute"</em> tak dipahami mahasiswa.</li>
-              <li><span class="id-chip chip-slate">UP-05</span> Kata kunci natural <span class="mono">"qa testing"</span> gagal menemukan <em>QA Test</em>.</li>
-              <li><strong>Paradoks false confidence:</strong> SUS 79,5 saat T1 hanya 20%.</li>
-            </ul>
-            <p class="small-text" style="margin-top:auto; padding-top:8px; border-top:1px solid var(--rule);">
-              Secara spesifikasi semuanya <em>Pass</em> — <strong>hanya observasi manusia yang bisa membongkar friksi kognitif ini.</strong>
-            </p>
-          </div>
-        </div>
+        <div class="stack-key"><span><i class="sw b"></i>salah baca</span><span><i class="sw v"></i>pesan validasi</span><span><i class="sw s"></i>salah pilih sesi</span><span><i class="sw n"></i>navigasi</span></div>
       </div>
+    </div>
+  </div>
+  <aside class="notes">T3, T4, dan T5 diselesaikan kelima responden dengan median 47,2, 36,0, dan 20,7 detik, SEQ 6,8 sampai 7,0. T1 hanya berhasil pada satu dari lima responden dengan 2,2 error per percobaan, T2 tiga dari lima. Error terbanyak adalah salah membaca informasi, delapan kejadian, disusul pesan validasi, tujuh, dan berpusat pada jadwal sesi.</aside>
+</section>
 
-      <footer class="slide-footer">
-        <span>ID defect (BUG-01..02, U-1..6) &amp; problem (UP-01..08) konsisten dengan laporan Tugas 6 &amp; 7</span>
-        <span>Slide 10 / 13</span>
-      </footer>
+<!-- 9 -->
+<section class="slide s-sus" data-section="5" data-speaker="Pison" data-time="0.35" data-title="SEQ dan SUS">
+  <header class="head">
+    <div class="kicker reveal" style="--i:0"><span class="chip sec5">05 Hasil usability</span></div>
+    <h2 class="title reveal" style="--i:1">SUS 79,5 di atas benchmark 68, tetapi SEQ T1 lebih tinggi daripada hasilnya</h2>
+  </header>
+  <div class="body">
+    <div class="gauge-wrap reveal" style="--i:2">
+      <svg class="gauge" viewBox="0 0 600 340" aria-hidden="true">
+        <defs><linearGradient id="gg" x1="0" x2="1"><stop offset="0" stop-color="#4aa8ff"/><stop offset=".6" stop-color="#22c38e"/><stop offset="1" stop-color="#c8f04a"/></linearGradient></defs>
+        <path d="M60 300 A240 240 0 0 1 540 300" class="g-track"/>
+        <path d="M60 300 A240 240 0 0 1 540 300" class="g-fill" pathLength="100" style="--v:79.5"/>
+        <g class="g-bench" style="--a:68"><line x1="300" y1="44" x2="300" y2="92"/></g>
+        <g class="g-needle" style="--a:79.5"><line x1="300" y1="300" x2="300" y2="96"/><circle cx="300" cy="300" r="14"/></g>
+        <text x="60" y="334" class="g-lab">0</text><text x="540" y="334" class="g-lab">100</text>
+        <text x="452" y="40" class="g-bt">benchmark 68</text>
+      </svg>
+      <div class="g-val"><b>79,5</b><span>rata-rata SUS lima responden, di atas rata-rata 68</span></div>
+    </div>
+    <div class="card reveal" style="--i:3">
+      <div class="card-h"><i data-icon="user-round"></i>SUS per responden</div>
+      <div class="sus"><span>P1</span><i style="--v:77.5"></i><b>77,5</b></div>
+      <div class="sus"><span>P2</span><i style="--v:75"></i><b>75,0</b></div>
+      <div class="sus"><span>P3</span><i style="--v:85"></i><b>85,0</b></div>
+      <div class="sus"><span>P4</span><i style="--v:77.5"></i><b>77,5</b></div>
+      <div class="sus"><span>P5</span><i style="--v:82.5"></i><b>82,5</b></div>
+      <p class="muted small">sebaran 75,0 sampai 85,0, garis tipis menandai 68</p>
+    </div>
+    <div class="card reveal" style="--i:5">
+      <div class="card-h"><i data-icon="scale"></i>T1, perasaan dan hasil</div>
+      <div class="pm"><div class="pm-l"><span>SEQ rata-rata</span><b>5,6 dari 7</b></div><div class="pm-bar"><i style="--p:76.7"></i></div></div>
+      <div class="pm"><div class="pm-l"><span>completion rate</span><b class="bad">20%</b></div><div class="pm-bar bad"><i style="--p:20"></i></div></div>
+      <ul class="list tight">
+        <li>P5 memberi SEQ 7 dan P2 memberi 5, keduanya gagal tanpa menyadarinya</li>
+        <li>T1 lebih tepat dibaca sebagai masalah kejelasan informasi</li>
+      </ul>
+    </div>
+  </div>
+  <aside class="notes">Rata-rata SUS kelima responden 79,5, sebaran 75,0 sampai 85,0, di atas benchmark 68 yang menurut materi adalah rata-rata, tetapi belum mencapai 80 yang tergolong excellent. Dengan lima responden, rata-rata ini hanya indikator kasar. Tetapi SEQ T1 lebih tinggi daripada hasilnya. P5 memberi 7 dan P2 memberi 5, padahal keduanya gagal tanpa menyadarinya. Karena itu rendahnya completion rate T1 lebih tepat dibaca sebagai masalah kejelasan informasi, UP-01 dan UP-02, daripada kesulitan yang dirasakan.</aside>
+</section>
 
-      <div class="slide-notes-data">
-        Slide ini adalah inti sintesis kita. Kolom tengah menunjukkan efek berantai: U-6 dan U-2 yang di Tugas 6 baru berupa pengamatan usabilitas, di Tugas 7 terbukti menghancurkan T1 jadi 20%. Sementara kolom kiri (BUG-02, RBAC) hanya muncul di black-box, dan kolom kanan (jargon foundation, search kaku, false confidence) hanya muncul di usability. Keduanya tidak saling menggantikan—justru saling melengkapi.
+<!-- 10 -->
+<section class="slide s-up" data-section="5" data-speaker="Pison" data-time="0.45" data-title="Usability problem utama">
+  <header class="head">
+    <div class="kicker reveal" style="--i:0"><span class="chip sec5">05 Hasil usability</span><span class="chip ghost">Severity Nielsen 0 sampai 4</span></div>
+    <h2 class="title reveal" style="--i:1">Tiga problem teratas ada pada kejelasan jadwal sesi, sisa kursi, dan prasyarat</h2>
+  </header>
+  <div class="body">
+    <div class="up w-coral reveal" style="--i:4; align-self:start" data-to="l-up01">
+      <div class="up-h"><span class="mono id">UP-01</span><span class="sev s4">4</span><span class="n">5 dari 5</span></div>
+      <b>Sesi yang sudah lewat dan sesi inactive tetap tampil dan tampak dapat didaftar</b>
+      <q>aku kira yang paling dekat dengan sekarang saja yang ditampilkan, ternyata yang sudah selesai sesinya juga tetap ditampilkan</q><cite>P2, wawancara</cite>
+    </div>
+    <div class="col" style="align-items:center; justify-content:center">
+      <figure class="shot focus reveal" style="--i:2; width:min(100%, 1080px)">
+        <img src="assets/img/up01-schedule.png" alt="Session schedule QA-7K2-O">
+        <div class="lens" id="l-up01" data-r="0.035 0.115 0.3 0.095" data-z="1.6" data-dx="0.09" style="--i:0"></div>
+        <div class="lens" id="l-up01b" data-r="0.365 0.575 0.3 0.095" data-z="1.6" style="--i:1"></div>
+        <div class="lens" id="l-up02" data-r="0.69 0.82 0.2 0.06" data-z="2.0" data-dx="-0.05" style="--i:2"></div>
+        <figcaption class="tr">bukti PG-23</figcaption>
+      </figure>
+      <div class="mini-cap reveal" style="--i:6" data-to="l-up01b">12 Des inactive, dipilih P1 dan P4</div>
+    </div>
+    <div class="col">
+      <div class="up w-amber reveal" style="--i:5">
+        <div class="up-h"><span class="mono id">UP-03</span><span class="sev s3">3</span><span class="n">4 dari 5</span></div>
+        <b>Prasyarat foundation dan label workshop sulit dipahami</b>
+        <figure class="shot focus snip"><img src="assets/img/up03-snip.png" alt="Teks Before you join pada Design Thinking Studio"><div class="lens" data-r="0.255 0.25 0.35 0.13" data-z="1.5" style="--i:0; --wire:var(--amber)"></div></figure>
+        <q>harapanku di skenario dua seharusnya ada requirements yang benar-benar jelas</q><cite>P5, wawancara</cite>
       </div>
-    </section>
-
-    <!-- ===================================================================
-         SLIDE 11 — PRIORITAS PERBAIKAN (TOP 5)
-         =================================================================== -->
-    <section class="slide" data-speaker="Mahardika" data-time="0:45">
-      <header class="slide-header">
-        <div class="slide-kicker">06 · Sintesis (Rekomendasi Prioritas)</div>
-        <div class="slide-meta">
-          <span>MAHARDIKA · 0,75 MNT</span>
-          <span>11 / 13</span>
-        </div>
-      </header>
-
-      <div class="slide-body">
-        <h2 class="slide-title slide-title--wide reveal">
-          Lima perbaikan teratas dimulai dari kejelasan jadwal dan kebenaran status registrasi
-        </h2>
-
-        <div class="reveal" style="flex:1; display:flex; flex-direction:column; justify-content:center;">
-          <div class="priority-item">
-            <div class="priority-rank">01</div>
-            <div><span class="id-chip chip-signal">UP-01 / U-6</span></div>
-            <div class="body-text"><strong>Sembunyikan sesi lewat &amp; nonaktifkan sesi tutup/inactive.</strong> Urutkan sesi yang bisa didaftar paling atas dengan status jelas (<em>Dapat didaftar / Ditutup / Penuh</em>).</div>
-            <div class="mono small-text accent-red" style="text-align:right;"><strong>Sev 4 · 5/5</strong></div>
-          </div>
-
-          <div class="priority-item">
-            <div class="priority-rank">02</div>
-            <div><span class="id-chip chip-signal">BUG-02</span></div>
-            <div class="body-text"><strong>Cegah re-submit form dari cache tombol Back.</strong> Validasi ulang di server; jangan pernah tampilkan pesan sukses bila registrasi baru tidak tercipta.</div>
-            <div class="mono small-text accent-red" style="text-align:right;"><strong>Sev Tinggi</strong></div>
-          </div>
-
-          <div class="priority-item">
-            <div class="priority-rank">03</div>
-            <div><span class="id-chip chip-amber">UP-02 / U-2</span></div>
-            <div class="body-text"><strong>Tulis sisa kursi dalam kalimat utuh &amp; seragam.</strong> Ganti <span class="mono">11 / 12 seats remaining</span> menjadi <em>"Tersisa 11 dari 12 kursi"</em> di kartu sesi maupun dropdown.</div>
-            <div class="mono small-text accent-amber" style="text-align:right;"><strong>Sev 3 · 4/5</strong></div>
-          </div>
-
-          <div class="priority-item">
-            <div class="priority-rank">04</div>
-            <div><span class="id-chip chip-amber">UP-03</span></div>
-            <div class="body-text"><strong>Ganti jargon teknis prasyarat dengan bahasa pengguna.</strong> Tampilkan ringkasan lugas di bawah <em>Requirements</em>: status akun + apakah bisa mendaftar sekarang.</div>
-            <div class="mono small-text accent-amber" style="text-align:right;"><strong>Sev 3 · 4/5</strong></div>
-          </div>
-
-          <div class="priority-item">
-            <div class="priority-rank">05</div>
-            <div><span class="id-chip chip-slate">UP-07 / U-4</span></div>
-            <div class="body-text"><strong>Tambahkan dialog konfirmasi sebelum batal terminal &amp; pesan spesifik</strong> (<em>"Registrasi dibatalkan, kursi dikembalikan"</em>), disusul penghitung karakter (<span class="mono">BUG-01/UP-08</span>).</div>
-            <div class="mono small-text" style="text-align:right;"><strong>Sev 2 · 2/5</strong></div>
-          </div>
-        </div>
+      <div class="up w-amber reveal" style="--i:7" data-to="l-up02">
+        <div class="up-h"><span class="mono id">UP-02</span><span class="sev s3">3</span><span class="n">4 dari 5</span></div>
+        <b>Format kursi X / Y dibaca sebagai terisi dari total</b>
+        <q>kalau remaining harusnya tulis aja remainingnya berapa</q><cite>P4, alasan SEQ rendah T1</cite>
       </div>
+    </div>
+    <div class="minor reveal" style="--i:9">
+      <span class="minor-h">Problem lain</span>
+      <span class="mchip"><b>UP-04</b>sev 2, 2 dari 5</span><span class="mchip"><b>UP-05</b>sev 2, 3 dari 5</span><span class="mchip"><b>UP-06</b>sev 2, 1 dari 5</span><span class="mchip"><b>UP-07</b>sev 2, 2 dari 5</span><span class="mchip"><b>UP-08</b>sev 1, 1 dari 5</span>
+    </div>
+  </div>
+  <aside class="notes">Delapan problem ditemukan, tiga teratas ada di sini. UP-01 severity 4, kelima responden terdampak. Sesi yang sudah lewat dan inactive tetap tampil dan tampak dapat didaftar. P2 memilih 17 November yang sudah lewat, P1 dan P4 memilih 12 Desember yang inactive. UP-02 severity 3, empat responden. P4 dan P5 membaca 11 per 12 seats remaining sebagai satu kursi tersisa. UP-03 severity 3, empat responden. Kalimat seeded foundation_completed attribute sulit dipahami, P5 meminta bagian Requirements yang jelas. Screenshot diambil dari halaman yang sama saat Tugas 6. Serahkan ke Raditya.</aside>
+</section>
 
-      <footer class="slide-footer">
-        <span>Prioritas disusun berdasarkan gabungan Severity (Nielsen / Teknis) &amp; frekuensi dampak pengguna</span>
-        <span>Slide 11 / 13</span>
-      </footer>
+<!-- 11 -->
+<section class="slide s-venn" data-section="6" data-speaker="Raditya" data-time="0.35" data-title="Keterkaitan kedua pengujian">
+  <header class="head">
+    <div class="kicker reveal" style="--i:0"><span class="chip sec6">06 Sintesis</span></div>
+    <h2 class="title reveal" style="--i:1">Pengamatan usabilitas di Tugas 6 terbukti menghambat pengguna baru di Tugas 7</h2>
+  </header>
+  <div class="body">
+    <div class="vlist left reveal" style="--i:3" data-to="pin-vl">
+      <div class="vh mint">Hanya validation testing</div>
+      <ul class="list tight">
+        <li><span class="mono">BUG-02</span>pesan sukses lewat tombol Back</li>
+        <li><span class="mono">BUG-01</span>input 501 karakter terpotong</li>
+        <li><span class="mono">TC-26</span>akses akun lain, 403</li>
+      </ul>
+      <p class="vmean">tepi alur yang tidak dilalui task usability</p>
+    </div>
+    <div class="three" data-scene="venn" data-aspect="1.5">
+      <span class="pin" id="pin-vl" data-obj="L" data-r="1.15"></span>
+      <span class="pin" id="pin-vm" data-obj="M" data-r="1.3"></span>
+      <span class="pin" id="pin-vr" data-obj="R" data-r="1.15"></span>
+    </div>
+    <div class="vlist right reveal" style="--i:4" data-to="pin-vr">
+      <div class="vh violet">Hanya usability testing</div>
+      <ul class="list tight">
+        <li><span class="mono">UP-03</span>istilah prasyarat</li>
+        <li><span class="mono">UP-05</span>kata qa testing tanpa hasil</li>
+        <li>SEQ T1 tinggi walau gagal</li>
+      </ul>
+      <p class="vmean">tidak melanggar kebutuhan, baru terlihat saat pengguna mencoba</p>
+    </div>
+    <div class="vlist mid reveal" style="--i:5" data-to="pin-vm">
+      <div class="vh lime">Muncul di keduanya</div>
+      <ul class="links">
+        <li><span class="mono">U-6</span><i data-icon="arrow-right"></i><span class="mono">UP-01</span><span class="sev s4">4</span>label Active, server menolak</li>
+        <li><span class="mono">U-2</span><i data-icon="arrow-right"></i><span class="mono">UP-02</span><span class="sev s3">3</span>format kursi tidak seragam</li>
+        <li><span class="mono">U-4</span><i data-icon="arrow-right"></i><span class="mono">UP-07</span><span class="sev s2">2</span>pesan pembatalan umum</li>
+        <li><span class="mono">U-3</span><i data-icon="arrow-right"></i><span class="mono">UP-08</span><span class="sev s1">1</span>tanpa penghitung karakter</li>
+      </ul>
+    </div>
+  </div>
+  <aside class="notes">Bagian tengah adalah temuan yang muncul di kedua pengujian. U-6, label Active yang tidak konsisten dengan aturan server, menjadi UP-01 severity 4. U-2, format kursi yang tidak seragam, menjadi UP-02. Jadi pengamatan usabilitas di Tugas 6 terbukti menghambat pengguna baru di Tugas 7. Di kiri, BUG-02, BUG-01, dan uji akses 403 hanya tertangkap black-box karena ada di tepi alur yang tidak dilalui task usability. Di kanan, istilah prasyarat, pencarian qa testing, dan SEQ yang tinggi walau gagal tidak melanggar kebutuhan dan baru terlihat saat pengguna mencoba. Serahkan ke Mahardika.</aside>
+</section>
 
-      <div class="slide-notes-data">
-        Kalau tim developer hanya punya satu sprint, ini 5 hal yang wajib dikerjakan berurutan: nomor 1 dan 2 bersifat blocker sebelum rilis (UP-01 jadwal menyesatkan & BUG-02 konfirmasi sukses palsu). Nomor 3 dan 4 menyelesaikan ambiguitas kursi dan prasyarat. Nomor 5 mengamankan aksi pembatalan terminal agar tidak ada salah klik permanen.
-      </div>
-    </section>
+<!-- 12 -->
+<section class="slide s-rec" data-section="6" data-speaker="Mahardika" data-time="0.30" data-title="Rekomendasi prioritas">
+  <header class="head">
+    <div class="kicker reveal" style="--i:0"><span class="chip sec6">06 Sintesis</span></div>
+    <h2 class="title reveal" style="--i:1">Jadwal sesi dan konfirmasi palsu wajib diperbaiki sebelum rilis</h2>
+  </header>
+  <div class="body">
+    <ol class="recs">
+      <li class="reveal" style="--i:2"><span class="rn">1</span><div class="rid"><span class="mono">UP-01</span><span class="mono dim">U-6</span></div><div class="rt"><b>Sembunyikan sesi lewat, urutkan sesi yang dapat didaftar paling atas</b><span>label Dapat didaftar, Ditutup, Penuh, Inactive</span></div><span class="sev s4">4</span></li>
+      <li class="reveal" style="--i:3"><span class="rn">2</span><div class="rid"><span class="mono">BUG-02</span></div><div class="rt"><b>Tolak atau proses ulang pengiriman dari halaman cache</b><span>jangan tampilkan sukses tanpa registrasi baru</span></div><span class="sev shi">Tinggi</span></li>
+      <li class="reveal" style="--i:4"><span class="rn">3</span><div class="rid"><span class="mono">UP-02</span><span class="mono dim">U-2</span></div><div class="rt"><b>Tulis sisa kursi dalam kalimat dengan format seragam</b><span>11 kursi tersisa dari 12</span></div><span class="sev s3">3</span></li>
+      <li class="reveal" style="--i:5"><span class="rn">4</span><div class="rid"><span class="mono">UP-03</span></div><div class="rt"><b>Ganti teks prasyarat dengan bahasa pengguna</b><span>di bawah subjudul Requirements</span></div><span class="sev s3">3</span></li>
+      <li class="reveal" style="--i:6"><span class="rn">5</span><div class="rid"><span class="mono">UP-04</span></div><div class="rt"><b>Sebutkan alasan bila tidak ada sesi</b><span>sembunyikan Reserve a seat bila tidak ada sesi</span></div><span class="sev s2">2</span></li>
+    </ol>
+    <div class="card scatter reveal" style="--i:7">
+      <div class="card-h"><i data-icon="chart-scatter"></i>Severity dan responden terdampak</div>
+      <svg viewBox="0 0 560 470" aria-hidden="true">
+        <g class="sc-grid">
+          <line x1="70" y1="40" x2="70" y2="400"/><line x1="70" y1="400" x2="540" y2="400"/>
+          <line x1="70" y1="130" x2="540" y2="130"/><line x1="70" y1="220" x2="540" y2="220"/><line x1="70" y1="310" x2="540" y2="310"/>
+        </g>
+        <g class="sc-ax"><text x="50" y="49">4</text><text x="50" y="139">3</text><text x="50" y="229">2</text><text x="50" y="319">1</text>
+          <text x="164" y="440">1</text><text x="258" y="440">2</text><text x="352" y="440">3</text><text x="446" y="440">4</text><text x="530" y="440">5</text></g>
+        <text x="305" y="468" class="sc-t">responden terdampak, dari 5</text>
+        <g class="sc-pts">
+          <g class="p s4" style="--d:0"><circle cx="530" cy="40" r="22"/><text x="478" y="48">01</text></g>
+          <g class="p s3" style="--d:1"><circle cx="446" cy="130" r="20"/><text x="430" y="104">02</text><text x="474" y="104">03</text></g>
+          <g class="p s2" style="--d:3"><circle cx="258" cy="220" r="16"/><text x="232" y="196">04</text><text x="268" y="196">07</text></g>
+          <g class="p s2" style="--d:4"><circle cx="352" cy="220" r="16"/><text x="352" y="196">05</text></g>
+          <g class="p s2" style="--d:5"><circle cx="164" cy="220" r="16"/><text x="164" y="196">06</text></g>
+          <g class="p s1" style="--d:6"><circle cx="164" cy="310" r="14"/><text x="164" y="288">08</text></g>
+        </g>
+      </svg>
+      <p class="muted small">angka adalah nomor UP, BUG-02 dinilai dengan skala teknis</p>
+    </div>
+  </div>
+  <aside class="notes">Urutan perbaikan mengikuti severity dan dampaknya bagi pengguna. UP-01 severity 4 wajib diperbaiki sebelum rilis karena completion rate T1 turun ke 20 persen. BUG-02 berprioritas tinggi di Tugas 6, juga diperbaiki sebelum rilis. Berikutnya UP-02 dan UP-03 severity 3, lalu UP-04 severity 2. Grafik kanan menunjukkan severity terhadap jumlah responden terdampak, sumber urutan di laporan Tugas 7.</aside>
+</section>
 
-    <!-- ===================================================================
-         SLIDE 12 — KETERBATASAN & PELAJARAN SQA
-         =================================================================== -->
-    <section class="slide slide--dark" data-speaker="Mahardika" data-time="0:30">
-      <header class="slide-header">
-        <div class="slide-kicker">06 · Keterbatasan &amp; Pelajaran SQA</div>
-        <div class="slide-meta">
-          <span>MAHARDIKA · 0,5 MNT</span>
-          <span>12 / 13</span>
-        </div>
-      </header>
+<!-- 13 -->
+<section class="slide s-lim" data-section="6" data-speaker="Mahardika" data-time="0.20" data-title="Keterbatasan dan pelajaran">
+  <header class="head">
+    <div class="kicker reveal" style="--i:0"><span class="chip sec6">06 Sintesis</span></div>
+    <h2 class="title reveal" style="--i:1">Lulus spesifikasi belum berarti mudah dipakai</h2>
+  </header>
+  <div class="body">
+    <div class="card reveal" style="--i:2">
+      <div class="card-h"><i data-icon="triangle-alert"></i>Keterbatasan</div>
+      <ul class="list">
+        <li>4 dari 5 responden mahasiswa Ilmu Komputer</li>
+        <li>hanya satu sesi yang bisa didaftar, sehingga T4 mengubah goal, bukan pindah sesi</li>
+        <li>P5 remote dengan Safari di perangkat sendiri</li>
+        <li>satu putaran, tanpa uji ulang setelah perbaikan</li>
+      </ul>
+    </div>
+    <div class="card reveal" style="--i:3">
+      <div class="card-h"><i data-icon="flask-conical"></i>Diuji berikutnya bila ada waktu</div>
+      <ul class="list">
+        <li>peran Staff</li>
+        <li>tepat 24 jam sebelum sesi dimulai</li>
+        <li>jendela 30 hari pada registrasi baru</li>
+        <li>filter format Online dan Hybrid</li>
+        <li>uji ulang setelah perbaikan</li>
+      </ul>
+    </div>
+    <article class="lesson reveal" style="--i:4"><i class="ln">1</i><div class="lb"><b>Benar menurut aturan belum tentu jelas bagi pengguna</b>
+      <div class="pm"><div class="pm-l"><span>tingkat lulus validation testing</span><b>92,6%</b></div><div class="pm-bar ok"><i style="--p:92.6"></i></div></div>
+      <div class="pm"><div class="pm-l"><span>completion rate T1</span><b class="bad">20%</b></div><div class="pm-bar bad"><i style="--p:20"></i></div></div></div></article>
+    <article class="lesson reveal" style="--i:5"><i class="ln">2</i><div class="lb"><b>Skor kepuasan perlu dibaca bersama hasil task</b>
+      <div class="pm"><div class="pm-l"><span>SEQ rata-rata T1</span><b>5,6 dari 7</b></div><div class="pm-bar"><i style="--p:76.7"></i></div></div>
+      <div class="pm"><div class="pm-l"><span>completion rate T1</span><b class="bad">20%</b></div><div class="pm-bar bad"><i style="--p:20"></i></div></div></div></article>
+  </div>
+  <aside class="notes">Keterbatasan kami, empat dari lima responden dari Ilmu Komputer, katalog hanya punya satu sesi yang bisa didaftar sehingga T4 mengubah goal, P5 diuji remote di perangkatnya sendiri, dan studi hanya satu putaran. Yang akan diuji berikutnya adalah celah cakupan di Tugas 6, yaitu peran Staff, momen tepat 24 jam, jendela 30 hari pada registrasi baru, filter Online dan Hybrid, serta uji ulang setelah perbaikan. Dua pelajaran, lulus spesifikasi belum berarti jelas bagi pengguna, dan skor kepuasan perlu dibaca bersama hasil task.</aside>
+</section>
 
-      <div class="slide-body">
-        <h2 class="slide-title slide-title--wide reveal">
-          Lulus spesifikasi belum berarti layak pakai — dua pengujian ini saling melengkapi
-        </h2>
+<!-- 14 -->
+<section class="slide s-end" data-section="6" data-speaker="Semua" data-time="0.05" data-title="Tautan dan kontribusi">
+  <header class="head">
+    <div class="kicker reveal" style="--i:0"><span class="chip sec6">Lampiran</span></div>
+    <h2 class="title reveal" style="--i:1">Laporan lengkap dan pernyataan kontribusi</h2>
+  </header>
+  <div class="body">
+    <div class="col">
+      <a class="card lcard reveal" style="--i:2" href="https://drive.google.com/file/d/1fYNWMNPbzMI7Spcwtc8OX_0CrqDhMB2B/view" target="_blank" rel="noopener">
+        <img class="qr" src="assets/img/qr-tugas6.svg" alt="QR laporan Tugas 6">
+        <div><b>Laporan Tugas 6</b><span>Validation testing black-box</span><span class="mono small">27 test case, BUG-01, BUG-02</span></div>
+      </a>
+      <a class="card lcard reveal" style="--i:3" href="https://drive.google.com/file/d/1SweG-190HhjEKy_yQaiVdtF5y21tW7Op/view" target="_blank" rel="noopener">
+        <img class="qr" src="assets/img/qr-tugas7.svg" alt="QR laporan Tugas 7">
+        <div><b>Laporan Tugas 7</b><span>Usability testing</span><span class="mono small">P1 sampai P5, UP-01 sampai UP-08</span></div>
+      </a>
+      <div class="demo reveal" style="--i:4"><i data-icon="image"></i><span>materi demo berupa screenshot di slide 2, 5, 6, dan 10</span></div>
+    </div>
+    <div class="card col reveal" style="--i:5">
+      <div class="card-h"><i data-icon="users"></i>Pernyataan kontribusi</div>
+      <div class="crow"><div class="who"><span class="av">M</span><div><b>Mahardika Ramadhana</b><small>24/538247/PA/22831</small></div></div>
+        <ul><li>T6 TC-01 sampai 07, 14, 26</li><li>T7 fasilitator P1 P2, note-taker P5</li><li>presentasi slide 1 sampai 4, 12 sampai 14</li></ul></div>
+      <div class="crow"><div class="who"><span class="av">R</span><div><b>Raditya Nathaniel Nugroho</b><small>24/543188/PA/23069</small></div></div>
+        <ul><li>T6 TC-08 sampai 13, 15 sampai 17, 27</li><li>T7 fasilitator P3 P4, note-taker P1 P2</li><li>presentasi slide 5, 6, 11</li></ul></div>
+      <div class="crow"><div class="who"><span class="av">P</span><div><b>Pison Golda Mountera</b><small>24/543770/PA/23107</small></div></div>
+        <ul><li>T6 TC-18 sampai 25</li><li>T7 fasilitator P5, note-taker P3 P4</li><li>presentasi slide 7 sampai 10</li></ul></div>
+      <p class="thanks">Terima kasih</p>
+    </div>
+  </div>
+  <aside class="notes">Terima kasih. Slide terakhir memuat tautan laporan Tugas 6 dan Tugas 7 beserta QR, serta pernyataan kontribusi kami bertiga. Kami siap menjawab pertanyaan tentang kedua tugas.</aside>
+</section>
 
-        <div class="grid-2 reveal">
-          <div style="border-top:1px solid rgba(244,242,236,0.22); padding-top:16px;" class="stack">
-            <div class="card-label" style="color:#9EE2C3;">Keterbatasan &amp; Uji Berikutnya</div>
-            <ul class="clean-list" style="gap:10px;">
-              <li style="color:#D8E2DD;"><strong style="color:#FFF;">Bias &amp; ukuran sampel:</strong> 4 dari 5 responden adalah mahasiswa Ilmu Komputer (n=5). Putaran berikut perlu lebih banyak mahasiswa non-IT.</li>
-              <li style="color:#D8E2DD;"><strong style="color:#FFF;">Keterbatasan data katalog:</strong> saat T7 hanya ada 1 sesi aktif, sehingga T4 menguji ubah goal, bukan pindah sesi.</li>
-              <li style="color:#D8E2DD;"><strong style="color:#FFF;">Belum ada uji ulang &amp; peran Staff:</strong> perlu <em>re-testing</em> pasca-perbaikan UP-01–UP-03 serta pengujian peran Staff di lingkungan terisolasi.</li>
-            </ul>
-          </div>
+</main>
 
-          <div style="border-top:1px solid rgba(244,242,236,0.22); padding-top:16px;" class="stack">
-            <div class="card-label" style="color:#9EE2C3;">Dua Pelajaran Utama Penjaminan Kualitas</div>
-
-            <div style="background:rgba(255,255,255,0.06); border-left:3px solid #9EE2C3; padding:14px 16px;">
-              <div class="mono" style="font-size:var(--micro-size); color:#9EE2C3; margin-bottom:4px;">PELAJARAN 01</div>
-              <div style="font-size:var(--h3-size); font-weight:700; color:#FFF; margin-bottom:4px;">
-                Verifikasi aturan bisnis ≠ keberhasilan pengguna
-              </div>
-              <p class="small-text" style="color:#C8D5CF;">
-                SkillHub lulus 92,6% test case, tetapi gagal membantu 80% pengguna baru memilih sesi yang benar karena UI tidak mencerminkan aturan server.
-              </p>
-            </div>
-
-            <div style="background:rgba(255,255,255,0.06); border-left:3px solid #F2A365; padding:14px 16px;">
-              <div class="mono" style="font-size:var(--micro-size); color:#F2A365; margin-bottom:4px;">PELAJARAN 02</div>
-              <div style="font-size:var(--h3-size); font-weight:700; color:#FFF; margin-bottom:4px;">
-                Skor kepuasan tinggi bisa menyembunyikan kegagalan
-              </div>
-              <p class="small-text" style="color:#C8D5CF;">
-                SUS 79,5 dan SEQ 5,6 terlihat aman, tetapi tanpa observasi perilaku nyata, kita tidak akan tahu pengguna mengalami <em>false confidence</em>.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <footer class="slide-footer">
-        <span>Software Quality Assurance · Validasi + Usabilitas = Kualitas Utuh</span>
-        <span>Slide 12 / 13</span>
-      </footer>
-
-      <div class="slide-notes-data">
-        Sebagai penutup, kami sadari keterbatasan kami: 4 dari 5 responden dari Ilkom, katalog saat itu hanya punya 1 sesi aktif, dan kami belum melakukan re-test pasca-perbaikan. Namun dua pelajaran SQA-nya sangat jelas: pertama, lulus spesifikasi tidak otomatis berarti bisa dipakai manusia; kedua, jangan pernah hanya percaya skor kepuasan seperti SUS tanpa melihat langsung apakah pengguna benar-benar berhasil menyelesaikan tugasnya.
-      </div>
-    </section>
-
-    <!-- ===================================================================
-         SLIDE 13 — TAUTAN LAPORAN & PERNYATAAN KONTRIBUSI
-         =================================================================== -->
-    <section class="slide" data-speaker="Semua Anggota" data-time="Q&amp;A (5 mnt)">
-      <header class="slide-header">
-        <div class="slide-kicker">Lampiran · Tautan &amp; Pernyataan Kontribusi</div>
-        <div class="slide-meta">
-          <span>SIAP TANYA JAWAB (5 MNT)</span>
-          <span>13 / 13</span>
-        </div>
-      </header>
-
-      <div class="slide-body">
-        <h2 class="slide-title slide-title--wide reveal">
-          Tautan laporan Tugas 6 &amp; 7 serta pernyataan kontribusi anggota
-        </h2>
-
-        <div class="grid-2--wide-right reveal">
-          <div class="stack">
-            <div class="card card--forest">
-              <div class="card-label">Tautan Laporan &amp; Materi Demonstrasi</div>
-              <ul class="clean-list" style="margin-top:4px;">
-                <li>
-                  <strong>Laporan Tugas 6 (Validation Testing):</strong><br />
-                  <span class="mono small-text accent-forest">[ISI TAUTAN GOOGLE DOCS / DRIVE TUGAS 6]</span>
-                </li>
-                <li>
-                  <strong>Laporan Tugas 7 (Usability Testing):</strong><br />
-                  <span class="mono small-text accent-forest">[ISI TAUTAN GOOGLE DOCS / DRIVE TUGAS 7]</span>
-                </li>
-                <li>
-                  <strong>Website Studi Kasus:</strong><br />
-                  <span class="mono small-text">http://202.10.34.130/sqa/skillhub</span>
-                </li>
-                <li>
-                  <strong>Bukti &amp; Materi Demo:</strong><br />
-                  <span class="small-text">Screenshot terverifikasi (<span class="mono">RN-26, PG-6, RN-13, PG-23</span>) &amp; skenario live demo <span class="mono">UP-01 / BUG-02</span> (&le; 2 menit).</span>
-                </li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="card">
-            <div class="card-label">Pernyataan Kontribusi Anggota Kelompok</div>
-            <table class="swiss-table" style="margin-top:4px;">
-              <thead>
-                <tr>
-                  <th>Anggota (NIM)</th>
-                  <th>Tugas 6</th>
-                  <th>Tugas 7</th>
-                  <th>Presentasi</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong>Mahardika Ramadhana</strong><br /><span class="mono" style="font-size:var(--micro-size);">24/538247/PA/22831</span></td>
-                  <td>Eksekusi TC-01–07, 14, 26; penyusunan ruang lingkup &amp; RTM.</td>
-                  <td>Fasilitator P1–P2, note-taker P5, analisis masalah &amp; laporan.</td>
-                  <td>Konteks, desain &amp; hasil validasi, prioritas, penutup.</td>
-                </tr>
-                <tr>
-                  <td><strong>Raditya Nathaniel N.</strong><br /><span class="mono" style="font-size:var(--micro-size);">24/543188/PA/23069</span></td>
-                  <td>Eksekusi TC-08–13, 15–17, 27; replikasi &amp; bukti BUG-02.</td>
-                  <td>Fasilitator P3–P4, note-taker P1–P2, kompilasi metrik.</td>
-                  <td>Defect utama (BUG-02, BUG-01, U-6) &amp; keterkaitan dua pengujian.</td>
-                </tr>
-                <tr>
-                  <td><strong>Pison Golda Mountera</strong><br /><span class="mono" style="font-size:var(--micro-size);">24/543770/PA/23107</span></td>
-                  <td>Eksekusi TC-18–25; replikasi &amp; bukti BUG-01.</td>
-                  <td>Fasilitator P5, note-taker P3–P4, wawancara &amp; severity.</td>
-                  <td>Desain studi usability, metrik (SEQ/SUS), &amp; problem utama.</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-
-      <footer class="slide-footer">
-        <span>Terima kasih — seluruh anggota siap menjawab pertanyaan untuk Tugas 6 &amp; Tugas 7</span>
-        <span>Slide 13 / 13</span>
-      </footer>
-
-      <div class="slide-notes-data">
-        Terima kasih atas perhatiannya. Di slide terakhir tercantum tautan laporan Tugas 6 dan 7 serta pernyataan kontribusi kami bertiga. Kami siap untuk sesi tanya jawab selama 5 menit—seluruh anggota siap menjawab pertanyaan untuk kedua tugas.
-      </div>
-    </section>
-
-  </main>
-
-  <script>
-    (function () {
-      const slides = Array.from(document.querySelectorAll('.slide'));
-      const progressEl = document.getElementById('hudProgress');
-      const counterEl = document.getElementById('btnCounter');
-      const notesDrawer = document.getElementById('notesDrawer');
-      const notesSpeaker = document.getElementById('notesSpeaker');
-      const notesTiming = document.getElementById('notesTiming');
-      const notesBody = document.getElementById('notesBody');
-
-      let currentIndex = 0;
-
-      function pad(n) {
-        return String(n).padStart(2, '0');
-      }
-
-      function updateHUD(index) {
-        currentIndex = Math.max(0, Math.min(slides.length - 1, index));
-        const pct = ((currentIndex + 1) / slides.length) * 100;
-        progressEl.style.width = pct + '%';
-        counterEl.textContent = pad(currentIndex + 1) + ' / ' + pad(slides.length);
-
-        const activeSlide = slides[currentIndex];
-        notesSpeaker.textContent = 'Pembicara: ' + (activeSlide.dataset.speaker || '-');
-        notesTiming.textContent = activeSlide.dataset.time || '';
-        const noteNode = activeSlide.querySelector('.slide-notes-data');
-        notesBody.textContent = noteNode ? noteNode.textContent.trim() : '';
-      }
-
-      function goTo(index) {
-        const target = Math.max(0, Math.min(slides.length - 1, index));
-        slides[target].scrollIntoView({ behavior: 'smooth', block: 'start' });
-        updateHUD(target);
-      }
-
-      // Intersection Observer for reveal & active slide tracking
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('is-visible');
-              const idx = slides.indexOf(entry.target);
-              if (idx !== -1) updateHUD(idx);
-            }
-          });
-        },
-        { threshold: 0.55 }
-      );
-
-      slides.forEach((s) => observer.observe(s));
-      slides[0].classList.add('is-visible');
-      updateHUD(0);
-
-      // Keyboard navigation
-      window.addEventListener('keydown', (e) => {
-        if (e.metaKey || e.ctrlKey || e.altKey) return;
-        if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ' || e.key === 'PageDown') {
-          e.preventDefault();
-          goTo(currentIndex + 1);
-        } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp' || e.key === 'PageUp') {
-          e.preventDefault();
-          goTo(currentIndex - 1);
-        } else if (e.key === 'Home') {
-          e.preventDefault();
-          goTo(0);
-        } else if (e.key === 'End') {
-          e.preventDefault();
-          goTo(slides.length - 1);
-        } else if (e.key.toLowerCase() === 'n') {
-          notesDrawer.classList.toggle('is-open');
-        }
-      });
-
-      // Button controls
-      document.getElementById('btnPrev').addEventListener('click', () => goTo(currentIndex - 1));
-      document.getElementById('btnNext').addEventListener('click', () => goTo(currentIndex + 1));
-      document.getElementById('btnNotes').addEventListener('click', () => notesDrawer.classList.toggle('is-open'));
-      counterEl.addEventListener('click', () => notesDrawer.classList.toggle('is-open'));
-
-      // Touch swipe navigation
-      let touchStartY = null;
-      window.addEventListener('touchstart', (e) => {
-        touchStartY = e.touches[0].clientY;
-      }, { passive: true });
-      window.addEventListener('touchend', (e) => {
-        if (touchStartY === null) return;
-        const delta = touchStartY - e.changedTouches[0].clientY;
-        if (Math.abs(delta) > 45) {
-          goTo(currentIndex + (delta > 0 ? 1 : -1));
-        }
-        touchStartY = null;
-      }, { passive: true });
-    })();
-  </script>
+<nav class="hud" aria-label="Navigasi slide">
+  <div class="progress"><i class="bar"></i></div>
+  <div class="hud-l"><span class="hud-sec"></span></div>
+  <div class="hud-r"><span class="hud-speaker"></span><span class="hud-num"></span></div>
+</nav>
+<div class="notes-panel" hidden>
+  <div class="np-head"><b class="np-title"></b><span class="np-meta"></span><span class="np-timer">00.00</span></div>
+  <p class="np-body"></p>
+  <div class="np-next"></div>
+</div>
+<div class="help" hidden>
+  <b>Kontrol</b>
+  <ul>
+    <li><kbd>Kanan</kbd> <kbd>Spasi</kbd> slide berikutnya</li>
+    <li><kbd>Kiri</kbd> slide sebelumnya</li>
+    <li><kbd>Home</kbd> <kbd>End</kbd> awal dan akhir</li>
+    <li><kbd>N</kbd> catatan pembicara dan timer</li>
+    <li><kbd>F</kbd> layar penuh</li>
+    <li><kbd>B</kbd> layar gelap</li>
+    <li><kbd>P</kbd> jendela presenter</li>
+  </ul>
+</div>
+<div class="blackout" hidden></div>
+<script src="assets/js/deck.js"></script>
 </body>
 </html>

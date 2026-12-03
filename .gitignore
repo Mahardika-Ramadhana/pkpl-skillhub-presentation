@@ -8,3 +8,6 @@ Thumbs.db
 # Temporary exports & preview captures
 dist/*.tmp
 *.log
+
+# Dependencies
+node_modules/

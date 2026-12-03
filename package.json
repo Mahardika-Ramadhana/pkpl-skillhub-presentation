@@ -1,0 +1,31 @@
+{
+  "name": "pkpl-skillhub-presentation",
+  "version": "1.0.0",
+  "description": "Presentasi final Tugas 6 dan Tugas 7 PKPL, SkillHub",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/build.mjs --watch",
+    "serve": "python -m http.server 4321 --bind 127.0.0.1",
+    "export": "python scripts/export_pdf.py"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Mahardika-Ramadhana/pkpl-skillhub-presentation.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Mahardika-Ramadhana/pkpl-skillhub-presentation/issues"
+  },
+  "homepage": "https://github.com/Mahardika-Ramadhana/pkpl-skillhub-presentation#readme",
+  "devDependencies": {
+    "@fontsource-variable/plus-jakarta-sans": "^5.3.0",
+    "@fontsource/instrument-serif": "^5.3.0",
+    "@fontsource/jetbrains-mono": "^5.3.0",
+    "esbuild": "^0.28.2",
+    "lucide-static": "^1.86.0",
+    "three": "^0.187.0"
+  },
+  "private": true
+}
