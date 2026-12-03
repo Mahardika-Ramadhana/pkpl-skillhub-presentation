@@ -38,11 +38,12 @@ Clicker presentasi yang mengirim PageUp dan PageDown langsung bekerja. URL `#5` 
 
 ## Ekspor PDF untuk pengumpulan
 
-Ketentuan dosen meminta PDF bernama `Kelompok<nomor>-<website>.pdf`.
+Ketentuan dosen meminta PDF bernama `Kelompok<nomor>-<website>.pdf`. PKPL tidak memberi nomor kelompok, jadi nomor diganti NIM ketiga anggota seperti nama dokumen tugas sebelumnya. Versi yang dikumpulkan ada di `dist/Kelompok_538247_543188_543770-SkillHub.pdf`.
 
 ```bash
 pip install playwright pillow pypdf
-python scripts/export_pdf.py --group 05      # dist/Kelompok05-skillhub.pdf
+python scripts/export_pdf.py --out dist/Kelompok_538247_543188_543770-SkillHub.pdf
+python scripts/export_pdf.py --group 05      # dist/Kelompok05-skillhub.pdf, bila ada nomor resmi
 ```
 
 Ekspor ini juga memperbarui `assets/thumbs`, preview yang tampil di jendela presenter. Setiap slide dirender pada keadaan akhir animasinya, termasuk adegan 3D, lalu digabung menjadi PDF 16:9. Tautan laporan di slide terakhir tetap bisa diklik di PDF. Tambahkan `--png dist/png` untuk menyimpan PNG per slide.

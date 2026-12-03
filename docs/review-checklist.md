@@ -2,7 +2,7 @@
 
 ## 1. Wajib sebelum ekspor PDF
 
-- [ ] Nomor kelompok resmi, lalu `python scripts/export_pdf.py --group <nomor>` agar nama file `Kelompok<nomor>-skillhub.pdf`.
+- [x] Tidak ada nomor kelompok resmi, nama file memakai NIM: `dist/Kelompok_538247_543188_543770-SkillHub.pdf`. Ekspor ulang dengan `--out` yang sama setiap kali isi slide berubah.
 - [x] Slide 14 menautkan PDF laporan final Tugas 6 dan Tugas 7 di Drive, bisa dibuka siapa saja yang punya link. QR di `assets/img/qr-tugas6.svg` dan `qr-tugas7.svg` dibuat dari tautan yang sama.
 - [ ] Pernyataan kontribusi di slide 14 disetujui ketiga anggota.
 - [ ] Satu kali latihan penuh dengan timer (`N` lalu `T`), target 9.30 sampai 10.00.

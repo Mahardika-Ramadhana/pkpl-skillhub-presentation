@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.1.0, 3 Desember 2026
+
+- Jendela presenter dengan naskah siap baca, preview slide sebelum dan sesudah, timer.
+- PDF pengumpulan `dist/Kelompok_538247_543188_543770-SkillHub.pdf`, nomor kelompok diganti NIM anggota.
+
 ## 2.0.0, 3 Desember 2026
 
 - Deck dibangun ulang menjadi 14 slide web, navigasi panah, catatan pembicara, jendela presenter.
