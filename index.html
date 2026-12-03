@@ -658,10 +658,42 @@
     <li><kbd>N</kbd> catatan pembicara dan timer</li>
     <li><kbd>F</kbd> layar penuh</li>
     <li><kbd>B</kbd> layar gelap</li>
-    <li><kbd>P</kbd> jendela presenter</li>
+    <li><kbd>P</kbd> jendela presenter, naskah dan preview</li>
   </ul>
 </div>
 <div class="blackout" hidden></div>
+<button class="pv-open" type="button" title="Buka jendela presenter, tombol P"><i data-icon="presentation"></i><span>Presenter</span></button>
+<div class="pv" hidden>
+  <header class="pv-top">
+    <div class="pv-pos"><b class="pv-num">01</b><span class="pv-of">/ 14</span></div>
+    <div class="pv-who"><span class="pv-sec"></span><b class="pv-speaker"></b></div>
+    <div class="pv-clock"><span class="pv-total">00.00</span><span class="pv-slide">00.00</span></div>
+    <div class="pv-ctrl">
+      <div class="pv-size" title="Ukuran naskah, tombol minus dan plus, 0 untuk kembali ke awal">
+        <button type="button" data-act="smaller" title="Perkecil naskah"><i data-icon="a-arrow-down"></i></button>
+        <span class="pv-size-val">32</span>
+        <button type="button" data-act="bigger" title="Perbesar naskah"><i data-icon="a-arrow-up"></i></button>
+      </div>
+      <button type="button" data-act="reset" title="Ulang timer"><i data-icon="timer-reset"></i></button>
+      <button type="button" data-act="focus" title="Naskah satu layar penuh"><i class="ic-close" data-icon="panel-right-close"></i><i class="ic-open" data-icon="panel-right-open"></i></button>
+      <button type="button" data-act="prev" title="Slide sebelumnya"><i data-icon="chevron-left"></i></button>
+      <button type="button" data-act="next" title="Slide berikutnya"><i data-icon="chevron-right"></i></button>
+    </div>
+    <div class="pv-bar"><i></i></div>
+  </header>
+  <main class="pv-main">
+    <section class="pv-script">
+      <div class="pv-kicker"></div>
+      <h1 class="pv-heading"></h1>
+      <div class="pv-notes"></div>
+    </section>
+    <div class="pv-split" title="Tarik untuk mengatur lebar naskah"><i data-icon="grip-vertical"></i></div>
+    <aside class="pv-side">
+      <figure class="pv-next" data-role="next"><img alt=""><figcaption></figcaption></figure>
+      <figure class="pv-prev" data-role="prev"><img alt=""><figcaption></figcaption></figure>
+    </aside>
+  </main>
+</div>
 <script src="assets/js/deck.js"></script>
 </body>
 </html>

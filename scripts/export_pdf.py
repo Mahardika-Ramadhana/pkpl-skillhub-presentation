@@ -2,6 +2,7 @@
 
 python scripts/export_pdf.py --group 05            -> dist/Kelompok05-skillhub.pdf
 python scripts/export_pdf.py --png dist/png        -> also keep one PNG per slide
+Every run also refreshes assets/thumbs, the previews shown in the presenter window.
 Needs: pip install playwright pillow pypdf, and Google Chrome or `playwright install chromium`.
 """
 import argparse
@@ -54,6 +55,10 @@ def capture(png_dir=None, only=None):
             png = page.screenshot(clip={'x': 0, 'y': 0, 'width': W, 'height': H})
             shots.append(png)
             links.append(page.evaluate('deck.links()'))
+            thumbs = ROOT / 'assets' / 'thumbs'
+            thumbs.mkdir(parents=True, exist_ok=True)
+            Image.open(io.BytesIO(png)).convert('RGB').resize((1280, 720), Image.LANCZOS).save(
+                thumbs / f'slide-{i + 1:02d}.jpg', quality=84, optimize=True)
             if png_dir:
                 Path(png_dir).mkdir(parents=True, exist_ok=True)
                 (Path(png_dir) / f'slide-{i + 1:02d}.png').write_bytes(png)
