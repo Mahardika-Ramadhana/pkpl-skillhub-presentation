@@ -1,127 +1,167 @@
-# Panduan Bicara & Pengaturan Waktu (10 Menit)
+# Naskah Bicara, 10 Menit
 
-Dokumen ini bukan teks hafalan kaku, melainkan **alur bicara natural** dan **poin wajib** per slide agar penyampaian terasa seperti diskusi teknis yang matang, bukan membaca layar.
+Bukan teks hafalan. Setiap slide punya poin wajib, sampaikan dengan kalimat sendiri. Catatan yang sama muncul di deck saat menekan `N`, lengkap dengan timer. Semua angka di sini sama dengan laporan final Tugas 6 dan Tugas 7.
 
-Aturan main di panggung:
-- Jangan baca isi tabel kata per kata. Tunjuk angka utamanya, lalu jelaskan *artinya*.
-- Jaga transisi antar-pembicara tetap mulus (sebut nama teman berikutnya).
-- Target selesai di **9:30 – 10:00** supaya tidak terpotong waktu.
+Aturan panggung
 
----
+1. Tunjuk area yang diperbesar di screenshot, lalu jelaskan artinya. Jangan membaca tabel.
+2. Sebut nama pembicara berikutnya saat berpindah.
+3. Target selesai 9.30 sampai 10.00.
 
-## Bagian 1 — Konteks (0:00 – 1:00) · Mahardika
+## Bagian 1, Konteks
 
-### Slide 01 — Cover (0:15)
-**Poin yang diucapkan:**
-> "Selamat pagi/siang semuanya. Kami dari kelompok SkillHub—Mahardika, Raditya, dan Pison. Satu angka yang ingin kami bawa di awal: secara validasi fungsional, SkillHub lulus 92,6% test case. Tapi begitu dicoba lima mahasiswa baru di usability testing, empat dari lima orang gagal di tugas pertama. Selama sepuluh menit ke depan, kami akan ceritakan kenapa itu bisa terjadi, mana defect yang paling kritis, dan apa yang harus diperbaiki duluan."
+### Slide 1, Pembuka | Mahardika, 0.20
 
-### Slide 02 — Konteks & Peran (0:45)
-**Poin yang diucapkan:**
-- SkillHub (`202.10.34.130/sqa/skillhub`, Reference v1.0) adalah aplikasi pendaftaran workshop kampus dengan aturan kursi terbatas, prasyarat foundation, dan batas perubahan 24 jam.
-- Fokus kami penuh pada peran **Student** dalam tiga alur inti: cari & cek syarat workshop, daftar kursi, lalu kelola registrasi (ubah learning goal, pindah sesi, atau batal).
-- Pembagian kerja jelas di kedua tugas (tunjuk tabel ringkas): di Tugas 6 tiap orang pegang ranah terpisah, di Tugas 7 kami bergantian jadi fasilitator dan note-taker.
-- Tunjuk screenshot kanan: "Ini tampilan halaman detail workshop yang nanti jadi pusat temuan terbesar kami."
+Judul di layar: *Lulus 92,6% test case, tetapi 4 dari 5 pengguna baru gagal di task pertama*
 
----
+- Buka dengan temuan utama.
+- Secara fungsional SkillHub lulus 25 dari 27 test case, tingkat lulus 92,6 persen.
+- Tetapi pada usability testing hanya satu dari lima pengguna baru yang berhasil di task pertama, yaitu menemukan sesi terdekat yang masih bisa didaftar beserta sisa kursinya.
+- Sepuluh menit ke depan kami ceritakan apa yang diuji, apa yang ditemukan, seberapa serius, dan apa yang perlu diperbaiki lebih dahulu.
 
-## Bagian 2 — Validation Testing (1:00 – 3:00) · Mahardika
+### Slide 2, Konteks | Mahardika, 0.40
 
-### Slide 03 — Desain & Cakupan (1:00)
-**Poin yang diucapkan:**
-- Di Tugas 6, kami menurunkan 26 test case terencana plus 1 kasus eksplorasi (`TC-27`) dari 10 kebutuhan Student (`REQ-STD-01`–`10`) dan 9 aturan bisnis (`BR-01`–`09`).
-- Kami pakai empat teknik black-box:
-  - *Equivalence Partitioning* untuk pencarian, filter, status foundation, dan sesi aktif/inactive.
-  - *Boundary Value Analysis* di angka batas: learning goal 9, 10, 500, 501 karakter termasuk trim spasi, batas 24 jam, dan jendela H+30 vs H+31.
-  - *Decision Table* untuk kombinasi syarat registrasi.
-  - *State Transition* untuk alur `Submitted → Cancelled → Daftar ulang` dan status terminal, plus uji akses RBAC.
-- **Yang sengaja tidak diuji:** peran Staff (karena mengubah data server bersama kelas), detik tepat 24 jam, jendela 30 hari di registrasi baru, dan validasi server >500 karakter karena form browser sudah memotong input lebih dulu.
+Judul di layar: *SkillHub adalah website pendaftaran workshop kampus dengan kursi terbatas*
 
-### Slide 04 — Ringkasan Hasil & RTM (1:00)
-**Poin yang diucapkan:**
-- Hasilnya: **25 Pass, 2 Fail, 0 Blocked** — tingkat lulus **92,6%**.
-- Fondasi aturan bisnis inti sebenarnya kuat: kursi tidak pernah minus, duplikasi ditolak, batas 24 jam dan H+31 jalan, dan ketika akun `student4` mencoba buka URL registrasi `student1` (`TC-26`), server langsung blokir dengan `403 Unauthorized`.
-- Dua kegagalan (`TC-20` dan `TC-27`) bukan merusak database, tapi memberi umpan balik keliru ke pengguna. Selain itu kami mencatat 6 pengamatan usabilitas awal (`U-1` sampai `U-6`).
-- **Transisi:** "Detail defect utamanya akan dibedah oleh Raditya."
+- SkillHub adalah aplikasi pendaftaran workshop kampus dengan kursi terbatas, learning goal, konfirmasi kehadiran, dan prasyarat.
+- Kedua tugas menilai peran Student pada tiga alur, mencari workshop, mendaftar kursi, lalu mengelola registrasi.
+- Dua area yang diperbesar di screenshot adalah pencarian dan filter, serta label prasyarat dan sesi terdekat, yang nanti menjadi pusat temuan.
+- Di bawah adalah pembagian peran kami di Tugas 6 dan Tugas 7.
 
----
+## Bagian 2, Validation testing
 
-## Bagian 3 — Defect Utama (3:00 – 5:00) · Raditya
+### Slide 3, Desain validation testing | Mahardika, 1.00
 
-### Slide 05 — BUG-02 (1:00)
-**Poin yang diucapkan:**
-- Defect paling serius di Tugas 6 adalah **BUG-02** (Severity Tinggi), ditemukan lewat pengujian eksplorasi `TC-27`.
-- Langkahnya sangat realistis: mahasiswa daftar sesi, membatalkan lewat *Cancel registration*, lalu menekan tombol **Back** di browser sampai form registrasi muncul lagi, lalu submit ulang.
-- Lihat screenshot `RN-26` di kanan: muncul banner hijau *"Registration submitted. Your seat is reserved."* — tapi tepat di bawahnya status registrasi tetap merah **Cancelled** dan terminal. Riwayat tidak bertambah, dan bahkan setelah refresh tidak ada registrasi baru.
-- Kami replikasi dua kali dengan registrasi baru (`SH-QZZDFQWTHKKH`) dan hasilnya selalu sama. Dampaknya fatal: mahasiswa mengira sudah dapat kursi, padahal tidak terdaftar sama sekali.
+Judul di layar: *27 test case black-box diturunkan dari 10 kebutuhan dan 9 aturan bisnis dengan empat teknik*
 
-### Slide 06 — BUG-01 & U-6 (1:00)
-**Poin yang diucapkan:**
-- Di kiri, **BUG-01** (`TC-20`, Severity Rendah): saat kami menempelkan learning goal 501 karakter (berakhir `" az"`), browser memotong huruf `z` diam-diam jadi 500 karakter lalu langsung menyimpannya tanpa peringatan.
-- Di kanan, **U-6** (`TC-15` dan `TC-17`): sesi yang sudah lewat tenggat 24 jam masih tampil dengan label `active` di dropdown dan tetap bisa dipilih, baru ditolak server setelah tombol submit diklik.
-- **Transisi:** "Di Tugas 6, U-6 tampak seperti ketidakkonsistenan UI biasa. Tapi begitu kami uji ke pengguna baru di Tugas 7, dampaknya jauh lebih besar. Pison akan jelaskan."
+- Dari panduan mahasiswa SkillHub kami turunkan 10 kebutuhan Student dan 9 aturan bisnis, lalu 26 test case terencana ditambah satu kasus eksplorasi, TC-27, yang muncul dari TC-16.
+- Empat teknik dipakai, partisi ekivalensi, analisis nilai batas, tabel keputusan, dan transisi status.
+- Di kanan ada bagian yang tidak diuji beserta alasannya, misalnya peran Staff karena aksinya memengaruhi kelompok lain di server yang sama.
 
----
+### Slide 4, Hasil validation testing | Mahardika, 1.00
 
-## Bagian 4 — Usability Testing (5:00 – 6:30) · Pison
+Judul di layar: *25 dari 27 test case lulus, kedua cacat menyangkut umpan balik kepada pengguna, bukan kerusakan data*
 
-### Slide 07 — Rencana Studi (1:30)
-**Poin yang diucapkan:**
-- Di Tugas 7, kami menguji apakah pengguna baru benar-benar bisa mencapai tujuannya di SkillHub, mengacu ke ISO 9241-11 (effectiveness, efficiency, satisfaction, ditambah learnability dan error tolerance).
-- Kami menguji **5 responden** (`P1`–`P5`, seluruh identitas dianonimkan): 4 mahasiswa Ilkom dan 1 mahasiswa Psikologi UNY, semuanya belum pernah membuka SkillHub. Status akun *foundation* kami variasikan untuk menguji skenario prasyarat.
-- Metode *moderated think-aloud*, 4 tatap muka dan 1 remote, dengan 5 skenario tanpa menyebut nama menu: cari sesi terdekat & sisa kursi (`T1`), cek syarat *Design Thinking Studio* (`T2`), daftar (`T3`), ubah learning goal tanpa batal (`T4`), dan batalkan registrasi (`T5`).
-- Satu catatan jujur secara metodologi: sampel 5 orang sudah cukup untuk menemukan masalah usabilitas utama, tapi **belum cukup untuk kesimpulan statistik**.
+- Hasilnya 25 Pass, 2 Fail, tanpa Blocked maupun Not Run, tingkat lulus 92,6 persen.
+- Aturan inti berjalan sesuai panduan, termasuk pembatasan akses, URL registrasi akun lain dijawab 403.
+- Dua kegagalan muncul di tepi alur dan menyangkut umpan balik kepada pengguna, bukan kerusakan data.
+- Detailnya dibawakan Raditya.
 
----
+## Bagian 3, Defect utama
 
-## Bagian 5 — Hasil Usability Testing (6:30 – 8:30) · Pison
+### Slide 5, BUG-02 | Raditya, 1.00
 
-### Slide 08 — Metrik Utama & Paradoks SUS (1:00)
-**Poin yang diucapkan:**
-- Lihat kontras grafiknya: alur transaksi inti (`T3`, `T4`, `T5`) lulus **100%** oleh kelima responden dengan waktu cepat (20–47 detik) dan SEQ mendekati 7.
-- Masalahnya terkonsentrasi di dua task awal: **`T1` jatuh ke 20% (hanya 1 dari 5 sukses)** dengan 2,2 error per percobaan, dan **`T2` di 60%**. Percobaan `T1` yang gagal bahkan memakan waktu sampai 635 detik (~10 menit) hingga P1 menyerah.
-- Yang paling menarik adalah **paradoks persepsi**: rata-rata **SUS = 79,5** (kategori *Good*, jauh di atas benchmark 68), dan SEQ T1 masih 5,6. Kenapa? Karena P5 memberi SEQ 7 dan P2 memberi 5 padahal keduanya gagal T1 — mereka **tidak sadar jawabannya salah**.
+Judul di layar: *BUG-02  Kirim ulang form lewat tombol Back menampilkan pesan sukses tanpa membuat registrasi*
 
-### Slide 09 — Tiga Usability Problem Utama (1:00)
-**Poin yang diucapkan:**
-- Tiga problem teratas menjelaskan mayoritas kegagalan:
-  1. **`UP-01` (Severity 4 — Catastrophe, 5/5 responden):** Sesi yang sudah lewat dan *inactive* tetap tampil di urutan atas berlabel `Active`. P2 langsung memilih sesi 17 November yang sudah lewat; P1 & P4 memilih sesi *inactive* lalu ditolak server.
-  2. **`UP-02` (Severity 3 — Major, 4/5 responden):** Format `"11 / 12 seats remaining"` dibaca terbalik sebagai 11 terisi, sisa 1 kursi oleh P4 dan P5. Seperti kata P4: *"Kalau remaining harusnya tulis aja remaining-nya berapa."*
-  3. **`UP-03` (Severity 3 — Major, 4/5 responden):** Jargon teknis `"seeded foundation_completed attribute"` membuat P1, P4, dan P5 harus membaca berulang kali (123–208 detik) dan meminta bantuan.
-- **Transisi:** "Bagaimana semua temuan ini terhubung dengan Tugas 6? Raditya akan menyambungkannya."
+- BUG-02 ditemukan lewat kasus eksplorasi TC-27, turunan TC-16.
+- Setelah registrasi dibatalkan, tombol Back membuka lagi form registrasi, lalu form dikirim.
+- Muncul pesan Registration submitted, Your seat is reserved, tetapi yang tampil registrasi SH-RPZPGT5IRSLU yang tetap Cancelled dan terminal, riwayat tidak bertambah, dan tidak ada registrasi baru, juga setelah refresh.
+- Severity tinggi karena konfirmasi sukses palsu pada fungsi inti.
+- Kami replikasi dari awal dengan registrasi SH-QZZDFQWTHKKH dan hasilnya sama.
 
----
+### Slide 6, BUG-01 dan U-6 | Raditya, 1.00
 
-## Bagian 6 — Sintesis (8:30 – 10:00) · Raditya & Mahardika
+Judul di layar: *BUG-01 memotong input tanpa pesan, U-6 menampilkan sesi yang sudah tutup sebagai active*
 
-### Slide 10 — Keterkaitan Dua Pengujian (0:45) · Raditya
-**Poin yang diucapkan:**
-- Kolom tengah adalah benang merah terpenting kami: **`U-6` di Tugas 6 menjadi `UP-01` (Catastrophe)** di Tugas 7, dan **`U-2` menjadi `UP-02` (Major)**. Jadi apa yang di black-box baru terlihat sebagai ketidakkonsistenan UI, di tangan manusia langsung menggagalkan 80% pengguna.
-- Di sisi lain, kolom kiri (`BUG-02` tombol Back, `BUG-01` 501 karakter, RBAC 403) hanya terungkap oleh black-box karena pengguna biasa jarang mengetes *edge case* teknis.
-- Sebaliknya, kolom kanan (jargon *foundation*, search `"qa testing"` yang menghasilkan 0 hasil, dan *false confidence* SUS 79,5) hanya bisa terungkap lewat observasi manusia.
-- **Transisi:** "Rekomendasi prioritas dan penutup akan disampaikan Mahardika."
+- Di kiri BUG-01.
+- Teks 501 karakter yang ditempel ke form ubah goal terpotong menjadi 500, huruf z terbuang tanpa pemberitahuan, dan Save tetap berhasil.
+- Severity rendah karena aturan 500 karakter tidak dilanggar, tetapi isi masukan berubah tanpa sepengetahuan pengguna.
+- Di kanan U-6, pengamatan usabilitas dari TC-15 dan TC-17.
+- Sesi yang tenggatnya lewat tetap berlabel active dan bisa dipilih, baru ditolak saat dikirim.
+- Di Tugas 7 hal yang sama teramati lagi pada T1.
+- Serahkan ke Pison.
 
-### Slide 11 — Lima Prioritas Perbaikan (0:45) · Mahardika
-**Poin yang diucapkan:**
-- Jika tim pengembang hanya punya satu iterasi perbaikan, urutannya jelas berdasarkan severity dan dampak:
-  1. **`UP-01 / U-6` (Sev 4):** sembunyikan sesi lewat, pisahkan status *Dapat didaftar / Ditutup / Penuh*, urutkan yang aktif di atas.
-  2. **`BUG-02` (Sev Tinggi):** cegah re-submit dari halaman cache Back; jangan pernah tampilkan pesan sukses palsu.
-  3. **`UP-02 / U-2` (Sev 3):** ubah format kursi jadi kalimat jelas *"Tersisa 11 dari 12 kursi"* dan seragamkan di dropdown.
-  4. **`UP-03` (Sev 3):** ganti jargon teknis prasyarat menjadi bagian *Requirements* berbahasa pengguna.
-  5. **`UP-07 / U-4` (Sev 2):** tambah dialog konfirmasi sebelum pembatalan terminal + pesan spesifik.
+## Bagian 4, Usability testing
 
-### Slide 12 & 13 — Keterbatasan, Pelajaran SQA, & Penutup (0:30) · Mahardika
-**Poin yang diucapkan:**
-- Keterbatasan kami: 4 dari 5 responden berlatar Ilmu Komputer, saat Tugas 7 hanya ada 1 sesi aktif sehingga T4 menguji ubah goal bukan pindah sesi, dan belum ada uji ulang pasca-perbaikan serta peran Staff.
-- Dua pelajaran utama SQA yang kami bawa pulang:
-  1. **Lulus spesifikasi tidak sama dengan layak pakai** — verifikasi sistem harus berjalan bersama validasi pemahaman manusia.
-  2. **Skor persepsi tinggi (SUS 79,5) bisa menipu** bila tidak dibaca bersama metrik keberhasilan tugas yang objektif.
-- "Di slide terakhir tercantum tautan laporan Tugas 6 dan 7 serta pernyataan kontribusi kami bertiga. Terima kasih, kami siap untuk sesi tanya jawab."
+### Slide 7, Studi usability | Pison, 1.20
 
----
+Judul di layar: *Lima pengguna baru mengerjakan lima task inti secara moderated think aloud*
 
-## Opsi Demonstrasi Singkat (Maksimal 2 Menit — Cadangan / Saat Diminta)
+- Tugas 7 menguji apakah pengguna baru dapat mencapai tujuannya dengan mudah, mengacu ISO 9241-11.
+- Lima responden belum pernah membuka SkillHub, dianonimkan sebagai P1 sampai P5.
+- Empat mahasiswa Ilmu Komputer, satu mahasiswa Psikologi.
+- Status foundation akun dicatat karena menentukan jawaban benar T2.
+- Setiap sesi diawali consent, lalu lima task dengan SEQ setelah tiap task, SUS setelah task terakhir, dan wawancara singkat.
+- Sampel lima orang cukup untuk menemukan problem, tetapi belum cukup untuk kesimpulan statistik.
 
-Jika ingin menampilkan live demo singkat (atau jika dosen menanyakan bukti langsung saat Q&A):
-1. Buka tab yang sudah login sebagai akun uji di `http://202.10.34.130/sqa/skillhub`.
-2. **Demo UP-01 / U-6 (45 detik):** Buka detail `QA Test Open Workshop 7K2` → tunjukkan sesi lampau/inactive tetap tampil di baris atas berlabel `Active` + format `11 / 12 seats remaining` → klik `Reserve a seat` → tunjukkan dropdown masih menampilkan sesi tersebut, baru ditolak server saat submit.
-3. **Fallback aman:** Jika Wi-Fi kelas bermasalah atau server kampus sedang lambat, **jangan panik** — screenshot asli `PG-23`, `RN-26`, `PG-6`, dan `RN-13` sudah tertanam tajam di Slide 02, 05, dan 06.
+## Bagian 5, Hasil usability testing
+
+### Slide 8, Completion dan time on task | Pison, 0.45
+
+Judul di layar: *Mendaftar sampai membatalkan sudah mudah, tetapi T1 hanya berhasil pada 1 dari 5 responden*
+
+- T3, T4, dan T5 diselesaikan kelima responden dengan median 47,2, 36,0, dan 20,7 detik, SEQ 6,8 sampai 7,0.
+- T1 hanya berhasil pada satu dari lima responden dengan 2,2 error per percobaan, T2 tiga dari lima.
+- Error terbanyak adalah salah membaca informasi, delapan kejadian, disusul pesan validasi, tujuh, dan berpusat pada jadwal sesi.
+
+### Slide 9, SEQ dan SUS | Pison, 0.35
+
+Judul di layar: *SUS 79,5 di atas benchmark 68, tetapi SEQ T1 lebih tinggi daripada hasilnya*
+
+- Rata-rata SUS kelima responden 79,5, sebaran 75,0 sampai 85,0, di atas benchmark 68 yang menurut materi adalah rata-rata, tetapi belum mencapai 80 yang tergolong excellent.
+- Dengan lima responden, rata-rata ini hanya indikator kasar.
+- Tetapi SEQ T1 lebih tinggi daripada hasilnya.
+- P5 memberi 7 dan P2 memberi 5, padahal keduanya gagal tanpa menyadarinya.
+- Karena itu rendahnya completion rate T1 lebih tepat dibaca sebagai masalah kejelasan informasi, UP-01 dan UP-02, daripada kesulitan yang dirasakan.
+
+### Slide 10, Usability problem utama | Pison, 0.45
+
+Judul di layar: *Tiga problem teratas ada pada kejelasan jadwal sesi, sisa kursi, dan prasyarat*
+
+- Delapan problem ditemukan, tiga teratas ada di sini.
+- UP-01 severity 4, kelima responden terdampak.
+- Sesi yang sudah lewat dan inactive tetap tampil dan tampak dapat didaftar.
+- P2 memilih 17 November yang sudah lewat, P1 dan P4 memilih 12 Desember yang inactive.
+- UP-02 severity 3, empat responden.
+- P4 dan P5 membaca 11 per 12 seats remaining sebagai satu kursi tersisa.
+- UP-03 severity 3, empat responden.
+- Kalimat seeded foundation_completed attribute sulit dipahami, P5 meminta bagian Requirements yang jelas.
+- Screenshot diambil dari halaman yang sama saat Tugas 6.
+- Serahkan ke Raditya.
+
+## Bagian 6, Sintesis
+
+### Slide 11, Keterkaitan kedua pengujian | Raditya, 0.35
+
+Judul di layar: *Pengamatan usabilitas di Tugas 6 terbukti menghambat pengguna baru di Tugas 7*
+
+- Bagian tengah adalah temuan yang muncul di kedua pengujian.
+- U-6, label Active yang tidak konsisten dengan aturan server, menjadi UP-01 severity 4.
+- U-2, format kursi yang tidak seragam, menjadi UP-02.
+- Jadi pengamatan usabilitas di Tugas 6 terbukti menghambat pengguna baru di Tugas 7.
+- Di kiri, BUG-02, BUG-01, dan uji akses 403 hanya tertangkap black-box karena ada di tepi alur yang tidak dilalui task usability.
+- Di kanan, istilah prasyarat, pencarian qa testing, dan SEQ yang tinggi walau gagal tidak melanggar kebutuhan dan baru terlihat saat pengguna mencoba.
+- Serahkan ke Mahardika.
+
+### Slide 12, Rekomendasi prioritas | Mahardika, 0.30
+
+Judul di layar: *Jadwal sesi dan konfirmasi palsu wajib diperbaiki sebelum rilis*
+
+- Urutan perbaikan mengikuti severity dan dampaknya bagi pengguna.
+- UP-01 severity 4 wajib diperbaiki sebelum rilis karena completion rate T1 turun ke 20 persen.
+- BUG-02 berprioritas tinggi di Tugas 6, juga diperbaiki sebelum rilis.
+- Berikutnya UP-02 dan UP-03 severity 3, lalu UP-04 severity 2.
+- Grafik kanan menunjukkan severity terhadap jumlah responden terdampak, sumber urutan di laporan Tugas 7.
+
+### Slide 13, Keterbatasan dan pelajaran | Mahardika, 0.20
+
+Judul di layar: *Lulus spesifikasi belum berarti mudah dipakai*
+
+- Keterbatasan kami, empat dari lima responden dari Ilmu Komputer, katalog hanya punya satu sesi yang bisa didaftar sehingga T4 mengubah goal, P5 diuji remote di perangkatnya sendiri, dan studi hanya satu putaran.
+- Yang akan diuji berikutnya adalah celah cakupan di Tugas 6, yaitu peran Staff, momen tepat 24 jam, jendela 30 hari pada registrasi baru, filter Online dan Hybrid, serta uji ulang setelah perbaikan.
+- Dua pelajaran, lulus spesifikasi belum berarti jelas bagi pengguna, dan skor kepuasan perlu dibaca bersama hasil task.
+
+### Slide 14, Tautan dan kontribusi | Semua, 0.05
+
+Judul di layar: *Laporan lengkap dan pernyataan kontribusi*
+
+- Terima kasih.
+- Slide terakhir memuat tautan laporan Tugas 6 dan Tugas 7 beserta QR, serta pernyataan kontribusi kami bertiga.
+- Kami siap menjawab pertanyaan tentang kedua tugas.
+## Demo cadangan, paling lama 2 menit
+
+Hanya bila diminta saat tanya jawab. Screenshot di slide 2, 5, 6, dan 10 sudah menjadi materi demo.
+
+1. Buka tab yang sudah login sebagai akun uji di `202.10.34.130/sqa/skillhub`.
+2. Buka detail QA Test Open Workshop 7K2, tunjukkan sesi lewat atau inactive yang masih tampil (UP-01) dan format `11 / 12 seats remaining` (UP-02).
+3. Bila jaringan kelas bermasalah, kembali ke slide 10.

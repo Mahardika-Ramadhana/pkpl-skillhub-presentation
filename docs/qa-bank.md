@@ -21,23 +21,23 @@ Ketentuan dosen: **setiap anggota kelompok harus mampu menjawab pertanyaan tenta
 
 ### 4. Bagaimana kalian memastikan validasi *trim* pada `BR-05` benar-benar diuji?
 - Di `TC-10`, kami mengirim string `   Belajar Q   ` (3 spasi di depan + 9 karakter + 3 spasi di belakang = 15 karakter mentah, 9 karakter setelah trim).
-- Validasi HTML browser meloloskannya karena menghitung spasi, tetapi server menolak dengan pesan `"The learning goal field must be at least 10 characters."` — membuktikan validasi trim berjalan di sisi server.
+- Validasi HTML browser meloloskannya karena menghitung spasi, tetapi server menolak dengan pesan `"The learning goal field must be at least 10 characters."`, membuktikan validasi trim berjalan di sisi server.
 
 ---
 
 ## Pertanyaan Tentang Tugas 7 (Usability Testing)
 
-### 5. Bagaimana mungkin skor SUS tinggi (`79,5`, kategori Good) tapi T1 hanya `20%` sukses?
+### 5. Bagaimana mungkin skor SUS tinggi (`79,5`, di atas rata-rata 68) tapi T1 hanya `20%` sukses?
 - Ada dua penyebab yang saling menguatkan:
-  1. **Alur transaksi inti memang mudah:** T3, T4, dan T5 sukses 100% dalam 20–47 detik dengan SEQ 6,8–7,0. Kesan akhir responden sebelum mengisi SUS sangat positif (efek *recency*).
+  1. **Alur transaksi inti memang mudah:** T3, T4, dan T5 sukses 100% dalam 20 sampai 47 detik dengan SEQ 6,8 sampai 7,0. Kesan akhir responden sebelum mengisi SUS sangat positif (efek *recency*).
   2. **False confidence di T1:** P2 dan P5 gagal T1 *tanpa sadar mereka gagal* (P5 bahkan memberi SEQ 7). Karena UI menampilkan sesi lewat berlabel `Active` dan angka `11 / 12 seats remaining`, responden merasa sudah menemukan jawaban yang benar.
 - Ini justru membuktikan kenapa SUS tidak boleh berdiri sendiri tanpa metrik efektivitas objektif.
 
 ### 6. Kenapa responden kalian 5 orang padahal ketentuan tugas menyebut 3 responden? Dan bagaimana dengan bias 4/5 dari Ilkom?
-- Minimal tugas adalah 3 responden; kami menguji 5 responden (`P1–P5`) agar pola masalah lebih terlihat jelas — dan ternyata `UP-01` muncul di 5/5 orang, `UP-02` dan `UP-03` di 4/5 orang.
-- Kami mengakui secara terbuka di keterbatasan bahwa 4 dari 5 responden berasal dari Ilmu Komputer yang terbiasa dengan aplikasi web. Fakta bahwa mahasiswa Ilkom saja gagal 80% di T1 justru memperkuat bukti bahwa masalah kejelasan jadwal (`UP-01`) dan kursi (`UP-02`) memang parah — pengguna non-IT kemungkinan akan mengalami hambatan yang lebih besar lagi (terlihat pada P5 dari Psikologi yang sempat terhambat jargon `seeded foundation_completed attribute`).
+- Minimal tugas adalah 3 responden; kami menguji 5 responden (`P1 sampai P5`) agar pola masalah lebih terlihat jelas, dan ternyata `UP-01` muncul di 5/5 orang, `UP-02` dan `UP-03` di 4/5 orang.
+- Kami mengakui secara terbuka di keterbatasan bahwa 4 dari 5 responden berasal dari Ilmu Komputer yang terbiasa dengan aplikasi web. Fakta bahwa mahasiswa Ilkom saja gagal 80% di T1 justru memperkuat bukti bahwa masalah kejelasan jadwal (`UP-01`) dan kursi (`UP-02`) memang parah, pengguna non-IT kemungkinan akan mengalami hambatan yang lebih besar lagi (terlihat pada P5 dari Psikologi yang sempat terhambat jargon `seeded foundation_completed attribute`).
 
-### 7. Kenapa P5 diuji secara remote dengan Safari, sedangkan P1–P4 tatap muka dengan Chrome? Apakah adil dibandingkan?
+### 7. Kenapa P5 diuji secara remote dengan Safari, sedangkan P1 sampai P4 tatap muka dengan Chrome? Apakah adil dibandingkan?
 - Kami mencatat perbedaan perangkat dan mode sesi itu sebagai keterbatasan studi.
 - Untuk menjaga konsistensi, seluruh skenario, script fasilitator, urutan SEQ/SUS, dan kondisi data sesi (`13 Desember 2026`, `11 / 12 seats remaining`) tetap identik untuk kelima responden. Menariknya, masalah yang dialami P5 (`UP-01`, `UP-02`, `UP-03`, `UP-07`) persis sama dengan responden tatap muka.
 
